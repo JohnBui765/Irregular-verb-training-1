@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<!-- © 2026 JohnBui765. All rights reserved. Do not copy, republish or use for AI training. See LICENSE. -->
+<meta name="theme-color" content="#EDF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Three Forms">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>Three Forms — irregular verb drill</title>
+<style>
+  :root{
+    --paper:#EDF0F5;
+    --card:#FFFFFF;
+    --ink:#16233A;
+    --ink-soft:#5C6B84;
+    --rule:#C6D0DE;
+    --right:#1B6B54;
+    --right-bg:#E4F0EA;
+    --wrong:#B23A26;
+    --wrong-bg:#FBE9E5;
+    --warm:#C98A15;
+    --slot:#F2F5FA;
+    --sel-bg:#16233A;
+    --sel-fg:#FFFFFF;
+    --sel-fg-soft:#B9C6DA;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#000000;
+      --card:#141416;
+      --ink:#F2F2F5;
+      --ink-soft:#9A9AA4;
+      --rule:rgba(255,255,255,.14);
+      --slot:#1C1C1F;
+      --right:#35D06A;
+      --right-bg:rgba(53,208,106,.15);
+      --wrong:#FF544D;
+      --wrong-bg:rgba(255,84,77,.15);
+      --warm:#E8B33A;
+      --sel-bg:#F2F2F5;
+      --sel-fg:#0B0B0F;
+      --sel-fg-soft:#5E5E68;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  html{background:var(--paper)}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    overscroll-behavior-y:none;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-touch-callout:none;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  button,.chip,.seg button,.mast,.bar,.stagelab,.slot label{
+    -webkit-user-select:none;user-select:none;
+  }
+  input{-webkit-user-select:text;user-select:text}
+  .installtip{
+    font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.6;
+    margin:18px auto 0;max-width:340px;
+  }
+  .installtip b{color:var(--ink);font-weight:600}
+  @media (display-mode:standalone){ .installtip{display:none} }
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+
+  /* ---------- masthead ---------- */
+  .mast{display:flex;align-items:baseline;gap:10px;margin:8px 0 20px}
+  .mast h1{font-size:22px;font-weight:650;letter-spacing:-.01em;margin:0}
+  .mast span{color:var(--ink-soft);font-size:13px}
+
+  /* ---------- setup ---------- */
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 20px;margin-bottom:14px}
+  .panel h2{font-size:15px;font-weight:650;margin:0 0 4px}
+  .panel p.hint{color:var(--ink-soft);font-size:13.5px;margin:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    border:1px solid var(--rule);background:var(--slot);color:var(--ink);
+    border-radius:7px;padding:8px 11px;font-size:13.5px;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-width:0;
+  }
+  .chip b{font-weight:650;font-size:13.5px}
+  .chip small{color:var(--ink-soft);font-size:11.5px;line-height:1.3}
+  .chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+  .chip[aria-pressed="true"] small{color:var(--sel-fg-soft)}
+  .row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+  .seg button{
+    border:0;background:var(--card);padding:9px 13px;font-size:14px;cursor:pointer;
+    font-family:inherit;color:var(--ink);border-right:1px solid var(--rule);
+    font-variant-numeric:tabular-nums;
+  }
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg)}
+  input[type=number].custom{
+    width:80px;padding:9px;border:1px solid var(--rule);border-radius:7px;font-size:16px;
+    font-family:inherit;font-variant-numeric:tabular-nums;background:var(--card);color:var(--ink);
+  }
+  .start{
+    width:100%;margin-top:16px;border:0;border-radius:8px;background:var(--sel-bg);color:var(--sel-fg);
+    padding:15px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;
+  }
+  .start:disabled{background:var(--ink-soft);cursor:not-allowed}
+  .linkbtn{background:none;border:0;color:var(--ink-soft);font-family:inherit;font-size:13px;
+    text-decoration:underline;cursor:pointer;padding:4px 0}
+
+  /* ---------- drill chrome ---------- */
+  .bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+  .bar b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .clock{
+    background:var(--card);border:1px solid var(--rule);border-top-left-radius:10px;border-top-right-radius:10px;
+    border-bottom:0;padding:10px 14px 8px;display:flex;align-items:center;gap:12px
+  }
+  .clock .num{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;min-width:52px;letter-spacing:-.02em}
+  .track{flex:1;height:7px;background:var(--slot);border-radius:4px;overflow:hidden}
+  .fill{height:100%;width:100%;background:var(--ink);border-radius:4px}
+  .fill.warm{background:var(--warm)}
+  .fill.hot{background:var(--wrong)}
+  .clock .lab{font-size:12px;color:var(--ink-soft)}
+
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:0 0 10px 10px;padding:20px 18px 22px}
+  .card.solo{border-radius:10px}
+  .stagelab{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px}
+  .sentence{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:19px;line-height:1.75;margin:0 0 18px;
+  }
+  input.blank{
+    font-family:Georgia,serif;font-size:19px;color:var(--ink);
+    border:0;border-bottom:2px solid var(--ink);background:transparent;
+    width:9.5ch;text-align:center;padding:0 2px 1px;
+  }
+  input.blank:focus{outline:0;border-bottom-color:var(--right);background:var(--right-bg)}
+
+  .slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:4px 0 4px}
+  .slot label{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:5px}
+  .slot input{
+    width:100%;font-family:Georgia,serif;font-size:18px;color:var(--ink);
+    padding:10px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--slot);
+  }
+  .slot input:focus{outline:2px solid var(--ink);outline-offset:-2px;background:#fff}
+  .slot input.ok{border-color:var(--right);background:var(--right-bg);color:var(--right)}
+  .slot input.no{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong)}
+  .slot .fix{font-size:13px;color:var(--wrong);margin-top:5px;font-family:Georgia,serif}
+
+  .go{margin-top:18px;border:0;border-radius:8px;background:var(--sel-bg);color:var(--sel-fg);
+    padding:13px 22px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+
+  .verdict{margin-top:16px;border-radius:8px;padding:13px 14px;font-size:14.5px}
+  .verdict.ok{background:var(--right-bg);color:var(--right)}
+  .verdict.no{background:var(--wrong-bg);color:var(--wrong)}
+  .verdict .ipa{font-family:Georgia,serif;color:var(--ink-soft);font-size:13.5px;margin-top:6px;display:block}
+
+  /* ---------- results ---------- */
+  .score{font-size:46px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0}
+  .score small{font-size:16px;font-weight:400;color:var(--ink-soft);letter-spacing:0}
+  table.review{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  table.review th{text-align:left;font-weight:600;font-size:12px;color:var(--ink-soft);
+    border-bottom:1px solid var(--rule);padding:0 6px 6px 0}
+  table.review td{border-bottom:1px solid var(--rule);padding:8px 6px 8px 0;font-family:Georgia,serif}
+  table.review td.ipa{font-size:12.5px;color:var(--ink-soft);font-family:Georgia,serif}
+  .verblist{font-family:Georgia,"Iowan Old Style",serif;font-size:15px;line-height:1.9;margin:0;color:var(--ink)}
+  .peek{border-top:1px solid var(--rule);margin-top:14px;padding-top:10px}
+  .hidden{display:none}
+  @media (max-width:420px){
+    .sentence{font-size:17.5px}
+    .slots{grid-template-columns:1fr;gap:8px}
+    .slot input{font-size:17px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .fill{transition:width .1s linear,background-color .3s}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mast">
+    <h1>Three Forms</h1>
+    <span>irregular verb drill</span>
+  </div>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="panel">
+      <h2>Which verbs?</h2>
+      <p class="hint" id="modeHint">The coursebook eighty, in the ten sets from your worksheets.</p>
+      <div class="row"><div class="seg" id="modeSeg"></div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Which sets?</h2>
+      <p class="hint">Tap a set to select it. Tapping also shows you every verb inside it.</p>
+      <div class="chips" id="setChips"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="linkbtn" id="allSets">Select all</button>
+        <button class="linkbtn" id="noSets">Clear</button>
+      </div>
+      <div class="peek" id="setPreview"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Seconds per stage</h2>
+      <p class="hint">The clock runs twice on each verb: once for the sentence, once for the three forms. When it hits zero, whatever is typed gets marked.</p>
+      <div class="row">
+        <div class="seg" id="timeSeg"></div>
+        <input type="number" class="custom" id="customTime" min="3" max="300" placeholder="sec">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>How many verbs?</h2>
+      <div class="row"><div class="seg" id="countSeg"></div></div>
+      <button class="start" id="startBtn">Start</button>
+    </div>
+    <p class="installtip" id="installTip">In Safari, tap Share, then <b>Add to Home Screen</b>. It opens full screen with no address bar.</p>
+  </section>
+
+  <!-- DRILL -->
+  <section id="drill" class="hidden">
+    <div class="bar">
+      <span>Verb <b id="pos">1</b> of <b id="total">8</b></span>
+      <span>Score <b id="score">0</b> / <b id="scoreMax">0</b> &nbsp;·&nbsp; Streak <b id="streak">0</b></span>
+    </div>
+    <div class="clock" id="clock">
+      <span class="num" id="secs">30</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <span class="lab" id="clockLab">left</span>
+    </div>
+    <div class="card" id="card">
+      <p class="stagelab" id="stagelab">Type the correct form of the verb.</p>
+      <p class="sentence" id="sentence"></p>
+      <div class="slots hidden" id="slots">
+        <div class="slot"><label for="i0">base form</label><input id="i0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"><div class="fix hidden" id="f0"></div></div>
+        <div class="slot"><label for="i1">past simple</label><input id="i1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"><div class="fix hidden" id="f1"></div></div>
+        <div class="slot"><label for="i2">past participle</label><input id="i2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="fix hidden" id="f2"></div></div>
+      </div>
+      <div class="verdict hidden" id="verdict"></div>
+      <button class="go" id="goBtn">Check</button>
+    </div>
+    <div style="text-align:center;margin-top:12px"><button class="linkbtn" id="quitBtn">End session</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="panel">
+      <p class="score" id="pct">0%<small id="pctSub"></small></p>
+      <div id="reviewWrap"></div>
+      <button class="start" id="againBtn">Practise the ones you missed</button>
+      <div style="text-align:center"><button class="linkbtn" id="homeBtn">Back to setup</button></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   VERB BANK — 10 sets, three example sentences per verb
+   f: "b" base form · "p" past simple · "pp" past participle
+   ============================================================ */
+const VERBS = [
+/* ---------- SET 1 ---------- */
+{s:1,b:"go",p:"went",pp:"gone",ipa:"go /ɡəʊ/ · went /went/ · gone /ɡɒn/",ex:[
+ {f:"b",t:"We had tickets for the concert on Saturday, but my sister caught a really bad cold, so in the end she didn't ___ with us.",a:["go"]},
+ {f:"p",t:"Last summer my whole family ___ down to Vũng Tàu for four days, and we swam in the sea every single morning before breakfast.",a:["went"]},
+ {f:"pp",t:"Where's Minh? He isn't at his desk. — He has ___ to the post office, and he said he'd be back in about twenty minutes.",a:["gone"]}]},
+{s:1,b:"have",p:"had",pp:"had",ipa:"have /hæv/ · had /hæd/ · had /hæd/",ex:[
+ {f:"b",t:"The tickets were far more expensive than we expected, so we didn't ___ enough money left for dinner and shared one bowl of noodles between three of us.",a:["have"]},
+ {f:"p",t:"When I was in primary school I ___ a small brown dog called Bột, and he followed me to the school gate every single morning.",a:["had"]},
+ {f:"pp",t:"My brother has ___ that same old bicycle since 2019, and he still refuses to buy a new one even though the brakes barely work.",a:["had"]}]},
+{s:1,b:"see",p:"saw",pp:"seen",ipa:"see /siː/ · saw /sɔː/ · seen /siːn/",ex:[
+ {f:"b",t:"It was so foggy on the mountain that morning that we couldn't ___ the path in front of us, let alone the view everyone had promised.",a:["see"]},
+ {f:"p",t:"I ___ Ms Hoa at the supermarket yesterday afternoon, but she was busy on the phone, so I didn't stop to say hello.",a:["saw"]},
+ {f:"pp",t:"We visited the Amazon a couple of days ago, and honestly, I've never ___ anything so majestic: giant trees that are centuries old and wildlife everywhere you look.",a:["seen"]}]},
+{s:1,b:"make",p:"made",pp:"made",ipa:"make /meɪk/ · made /meɪd/ · made /meɪd/",ex:[
+ {f:"b",t:"Our teacher told us not to ___ any noise on the stairs, because the class next door had already started their listening test.",a:["make"]},
+ {f:"p",t:"My grandmother ___ an enormous pot of chicken soup on Sunday, and there was still plenty left for all of us on Tuesday evening.",a:["made"]},
+ {f:"pp",t:"I've ___ the same spelling mistake three times in this exercise, so I'm going to write the rule at the top of the page in red.",a:["made"]}]},
+{s:1,b:"take",p:"took",pp:"taken",ipa:"take /teɪk/ · took /tʊk/ · taken /ˈteɪkən/",ex:[
+ {f:"b",t:"If the rain doesn't stop in the next ten minutes, we'll have to ___ a taxi to the station instead of walking there.",a:["take"]},
+ {f:"p",t:"She ___ hundreds of photos on the school trip, but when she got home she realised the memory card had been empty the whole time.",a:["took"]},
+ {f:"pp",t:"Someone has ___ my umbrella from the corner by the door, and now I'm going to get completely soaked on the way home.",a:["taken"]}]},
+{s:1,b:"put",p:"put",pp:"put",ipa:"put /pʊt/ · put /pʊt/ · put /pʊt/",ex:[
+ {f:"b",t:"Please don't ___ your bag on the seat next to you — there are three people standing at the back of the bus.",a:["put"]},
+ {f:"p",t:"He ___ his phone down on the table for two minutes, and by the time he looked again the screen was covered in soup.",a:["put"]},
+ {f:"pp",t:"I've ___ your homework on the shelf above the radiator, so please remember to pick it up before you leave this afternoon.",a:["put"]}]},
+{s:1,b:"buy",p:"bought",pp:"bought",ipa:"buy /baɪ/ · bought /bɔːt/ · bought /bɔːt/",ex:[
+ {f:"b",t:"I only had fifty thousand đồng left in my pocket, so I couldn't ___ both the notebook and the pens I needed for class.",a:["buy"]},
+ {f:"p",t:"My parents ___ this house two years before I was born, and my mum still says it was the best decision they ever made.",a:["bought"]},
+ {f:"pp",t:"She has ___ four pairs of running shoes this year, and as far as I know she has never once been for a run.",a:["bought"]}]},
+{s:1,b:"eat",p:"ate",pp:"eaten",ipa:"eat /iːt/ · ate /et/ · eaten /ˈiːtn/",ex:[
+ {f:"b",t:"The doctor told my father not to ___ so much salt, but he still puts fish sauce on absolutely everything.",a:["eat"]},
+ {f:"p",t:"We ___ dinner outside on the balcony last night, because the flat was far too hot to sit in after such a long day.",a:["ate"]},
+ {f:"pp",t:"Have you ever ___ durian? My cousin from Australia tried it once, and he says he can still remember the smell.",a:["eaten"]}]},
+
+/* ---------- SET 2 ---------- */
+{s:2,b:"be",p:"was / were",pp:"been",ipa:"be /biː/ · was /wɒz/, were /wɜː/ · been /biːn/",altP:["was","were","was/were","were/was"],ex:[
+ {f:"b",t:"The manager asked us all to ___ at the front desk by seven, because the first group of tourists arrives before it gets light.",a:["be"]},
+ {f:"p",t:"There ___ only four people at the meeting yesterday, so we decided to move it to Friday when everyone can come.",a:["were"]},
+ {f:"pp",t:"I've ___ to Đà Lạt twice, and on both trips it rained for the whole weekend, which my friends think is very funny.",a:["been"]}]},
+{s:2,b:"do",p:"did",pp:"done",ipa:"do /duː/ · did /dɪd/ · done /dʌn/",ex:[
+ {f:"b",t:"My little brother never wants to ___ his homework before dinner, and by nine o'clock he's far too tired to concentrate.",a:["do"]},
+ {f:"p",t:"We ___ a science experiment with vinegar and baking soda, and half of it ended up on the floor of the laboratory.",a:["did"]},
+ {f:"pp",t:"I've ___ everything on the list except the washing-up, so please don't say anything to my mother when she gets home.",a:["done"]}]},
+{s:2,b:"get",p:"got",pp:"got",ipa:"get /ɡet/ · got /ɡɒt/ · got /ɡɒt/ (US gotten)",altPP:["gotten"],ex:[
+ {f:"b",t:"If you don't leave the house right now you won't ___ a seat on the train, and it's a three-hour journey standing up.",a:["get"]},
+ {f:"p",t:"She ___ a long message from her old classmate in Canada last week, and the two of them talked online for nearly two hours.",a:["got"]},
+ {f:"pp",t:"The traffic has ___ much worse since they started building the new bridge, so these days I leave twenty minutes earlier.",a:["got","gotten"]}]},
+{s:2,b:"come",p:"came",pp:"come",ipa:"come /kʌm/ · came /keɪm/ · come /kʌm/",ex:[
+ {f:"b",t:"The teacher said the exam results won't ___ out until the end of the month, so there's no point checking the website every hour.",a:["come"]},
+ {f:"p",t:"Nobody ___ to my birthday party until half past eight, and by then the ice cream cake had completely melted.",a:["came"]},
+ {f:"pp",t:"Look who's here — my grandparents have ___ all the way from Huế, and they've brought two enormous boxes of sweets with them.",a:["come"]}]},
+{s:2,b:"give",p:"gave",pp:"given",ipa:"give /ɡɪv/ · gave /ɡeɪv/ · given /ˈɡɪvn/",ex:[
+ {f:"b",t:"The shop refused to ___ me a refund without the receipt, even though I had bought the shoes there only four days earlier.",a:["give"]},
+ {f:"p",t:"My uncle ___ me his old guitar when he moved abroad, and I've been practising the same three chords ever since.",a:["gave"]},
+ {f:"pp",t:"Our teacher has ___ us so much homework this week that I haven't watched a single episode of anything since Monday.",a:["given"]}]},
+{s:2,b:"find",p:"found",pp:"found",ipa:"find /faɪnd/ · found /faʊnd/ · found /faʊnd/",ex:[
+ {f:"b",t:"If you can't ___ your student card, go to the office on the first floor and they'll print you a new one.",a:["find"]},
+ {f:"p",t:"I ___ a fifty-thousand note under the sofa while I was cleaning on Sunday, and I still have no idea whose it was.",a:["found"]},
+ {f:"pp",t:"The police have ___ the missing dog at last. He was sitting outside the bakery, waiting for somebody to drop something.",a:["found"]}]},
+{s:2,b:"run",p:"ran",pp:"run",ipa:"run /rʌn/ · ran /ræn/ · run /rʌn/",ex:[
+ {f:"b",t:"She's training every single evening because she wants to ___ ten kilometres without stopping before her birthday in November.",a:["run"]},
+ {f:"p",t:"We ___ all the way to the bus stop in the pouring rain, and then we stood there and watched the bus leave without us.",a:["ran"]},
+ {f:"pp",t:"My brother has ___ three marathons this year, and he still complains about walking to the shop on the corner.",a:["run"]}]},
+{s:2,b:"write",p:"wrote",pp:"written",ipa:"write /raɪt/ · wrote /rəʊt/ · written /ˈrɪtn/",ex:[
+ {f:"b",t:"Please don't ___ your name on the answer sheet until the teacher tells you that the exam has officially started.",a:["write"]},
+ {f:"p",t:"He ___ a very long letter to his old teacher in Hà Nội, but for some reason he never actually posted it.",a:["wrote"]},
+ {f:"pp",t:"I've ___ this email four times and deleted it four times, because I can't decide how to start the first sentence.",a:["written"]}]},
+
+/* ---------- SET 3 ---------- */
+{s:3,b:"drink",p:"drank",pp:"drunk",ipa:"drink /drɪŋk/ · drank /dræŋk/ · drunk /drʌŋk/",ex:[
+ {f:"b",t:"The nurse told him not to ___ coffee after four in the afternoon, because that was the reason he couldn't sleep at night.",a:["drink"]},
+ {f:"p",t:"We ___ three whole jugs of iced tea between us, and the waiter still kept bringing more without being asked.",a:["drank"]},
+ {f:"pp",t:"I've ___ far too much sugary milk tea this month, and my dentist is going to have plenty to say about it in December.",a:["drunk"]}]},
+{s:3,b:"know",p:"knew",pp:"known",ipa:"know /nəʊ/ · knew /njuː/ · known /nəʊn/",ex:[
+ {f:"b",t:"You don't need to ___ every single word in the text; just try to guess the difficult ones from the sentence around them.",a:["know"]},
+ {f:"p",t:"Everyone in the room ___ the answer to that question except me, and of course the teacher asked me first.",a:["knew"]},
+ {f:"pp",t:"I've ___ Linh since we were both six years old, and she still laughs at exactly the same terrible jokes.",a:["known"]}]},
+{s:3,b:"read",p:"read",pp:"read",ipa:"read /riːd/ · read /red/ · read /red/",ex:[
+ {f:"b",t:"Try to ___ the whole question twice before you start writing, because two of the instructions are hidden right at the end.",a:["read"]},
+ {f:"p",t:"She ___ the entire book on the coach to Nha Trang and finished the last page before we even stopped for lunch.",a:["read"]},
+ {f:"pp",t:"I've ___ that article three times now, and I still don't understand what the writer is actually arguing.",a:["read"]}]},
+{s:3,b:"say",p:"said",pp:"said",ipa:"say /seɪ/ · said /sed/ · said /sed/",ex:[
+ {f:"b",t:"He was so nervous during his presentation that he forgot to ___ his own name at the beginning.",a:["say"]},
+ {f:"p",t:"My mother ___ we could stay out until ten, but she also told us to send her a text message every hour.",a:["said"]},
+ {f:"pp",t:"You've ___ that four times this morning, and each time the number was slightly different, so which one is actually true?",a:["said"]}]},
+{s:3,b:"sleep",p:"slept",pp:"slept",ipa:"sleep /sliːp/ · slept /slept/ · slept /slept/",ex:[
+ {f:"b",t:"There's a spare mattress in the back room, so your cousin can ___ there instead of on the sofa in the living room.",a:["sleep"]},
+ {f:"p",t:"I only ___ about four hours the night before the exam, and by ten o'clock I could hardly keep my eyes open.",a:["slept"]},
+ {f:"pp",t:"The baby has ___ right through the night twice this week, which my sister says is nothing short of a miracle.",a:["slept"]}]},
+{s:3,b:"swim",p:"swam",pp:"swum",ipa:"swim /swɪm/ · swam /swæm/ · swum /swʌm/",ex:[
+ {f:"b",t:"My father never learnt to ___, so he sits on the sand with a newspaper while the rest of us go in the water.",a:["swim"]},
+ {f:"p",t:"We ___ out to the yellow buoy and back again, and my arms ached badly for the next two days.",a:["swam"]},
+ {f:"pp",t:"Have you ever ___ in the sea at night? My cousin says the water is far warmer than you would expect.",a:["swum"]}]},
+{s:3,b:"tell",p:"told",pp:"told",ipa:"tell /tel/ · told /təʊld/ · told /təʊld/",ex:[
+ {f:"b",t:"Please don't ___ your brother about the present — he can't keep a secret for more than about ten minutes.",a:["tell"]},
+ {f:"p",t:"The guide ___ us an old story about the mountain, and half the group clearly didn't believe a word of it.",a:["told"]},
+ {f:"pp",t:"I've ___ you a hundred times that the door sticks in wet weather, and you still pull the handle far too hard.",a:["told"]}]},
+{s:3,b:"win",p:"won",pp:"won",ipa:"win /wɪn/ · won /wʌn/ · won /wʌn/",ex:[
+ {f:"b",t:"Our team doesn't need to ___ the final match; a draw is enough to finish at the top of the group.",a:["win"]},
+ {f:"p",t:"She ___ first prize in the speaking competition, and her name is still on the board outside the staff room.",a:["won"]},
+ {f:"pp",t:"That school has ___ the regional football tournament four years in a row, so nobody wants to play them in the first round.",a:["won"]}]},
+
+/* ---------- SET 4 ---------- */
+{s:4,b:"break",p:"broke",pp:"broken",ipa:"break /breɪk/ · broke /brəʊk/ · broken /ˈbrəʊkən/",ex:[
+ {f:"b",t:"Carry the box with both hands, and try not to ___ anything, because those glasses belonged to my grandmother.",a:["break"]},
+ {f:"p",t:"He fell off his bike outside the market last month and ___ his left arm in two places.",a:["broke"]},
+ {f:"pp",t:"The air conditioner in Room 4 has ___ again, so we're moving the whole class upstairs for this afternoon.",a:["broken"]}]},
+{s:4,b:"bring",p:"brought",pp:"brought",ipa:"bring /brɪŋ/ · brought /brɔːt/ · brought /brɔːt/",ex:[
+ {f:"b",t:"Don't forget to ___ your dictionary tomorrow, because the reading text has a lot of words we haven't studied yet.",a:["bring"]},
+ {f:"p",t:"My aunt ___ us a huge bag of mangoes from her garden, and we ate most of them before dinner.",a:["brought"]},
+ {f:"pp",t:"Somebody has ___ a puppy into the classroom, and now not one student is looking at the whiteboard.",a:["brought"]}]},
+{s:4,b:"cut",p:"cut",pp:"cut",ipa:"cut /kʌt/ · cut /kʌt/ · cut /kʌt/",ex:[
+ {f:"b",t:"Ask your father to ___ the watermelon, because that knife is much too big for you to use safely.",a:["cut"]},
+ {f:"p",t:"She ___ her finger while she was chopping onions, and we had to stop cooking and find a plaster.",a:["cut"]},
+ {f:"pp",t:"He has ___ his hair really short for the summer, and honestly, nobody at school recognised him on Monday morning.",a:["cut"]}]},
+{s:4,b:"drive",p:"drove",pp:"driven",ipa:"drive /draɪv/ · drove /drəʊv/ · driven /ˈdrɪvn/",ex:[
+ {f:"b",t:"My sister is only fifteen, so she can't ___ yet, but she talks about buying a car almost every day.",a:["drive"]},
+ {f:"p",t:"My father ___ us all the way to Đà Nẵng overnight, and he refused to let anyone else touch the wheel.",a:["drove"]},
+ {f:"pp",t:"I've never ___ on a motorway before, so I'd rather take the smaller road even if it takes an extra hour.",a:["driven"]}]},
+{s:4,b:"feel",p:"felt",pp:"felt",ipa:"feel /fiːl/ · felt /felt/ · felt /felt/",ex:[
+ {f:"b",t:"If you start to ___ dizzy during the run, stop immediately and sit down in the shade near the gate.",a:["feel"]},
+ {f:"p",t:"I ___ really embarrassed when the teacher read my answer out loud, even though it turned out to be correct.",a:["felt"]},
+ {f:"pp",t:"She hasn't ___ well since Tuesday, so her mother is taking her to the clinic before school tomorrow.",a:["felt"]}]},
+{s:4,b:"speak",p:"spoke",pp:"spoken",ipa:"speak /spiːk/ · spoke /spəʊk/ · spoken /ˈspəʊkən/",ex:[
+ {f:"b",t:"Please try to ___ a little more slowly during your presentation, because the students at the back can't follow you.",a:["speak"]},
+ {f:"p",t:"A woman from Canada ___ to our class last Friday, and she answered questions for nearly forty minutes.",a:["spoke"]},
+ {f:"pp",t:"I've ___ to my English teacher about it twice, and she still hasn't changed my mark on the system.",a:["spoken"]}]},
+{s:4,b:"teach",p:"taught",pp:"taught",ipa:"teach /tiːtʃ/ · taught /tɔːt/ · taught /tɔːt/",ex:[
+ {f:"b",t:"My grandmother offered to ___ me how to make bánh xèo, but she refuses to write the recipe down.",a:["teach"]},
+ {f:"p",t:"Mr Long ___ my older brother in 2018, and he still remembers exactly where my brother used to sit.",a:["taught"]},
+ {f:"pp",t:"She has ___ at this centre for eleven years, and she has never once arrived late for a lesson.",a:["taught"]}]},
+{s:4,b:"wear",p:"wore",pp:"worn",ipa:"wear /weə/ · wore /wɔː/ · worn /wɔːn/",ex:[
+ {f:"b",t:"You'll have to ___ a jacket this evening, because the temperature on the mountain drops very quickly after sunset.",a:["wear"]},
+ {f:"p",t:"He ___ a bright yellow chicken costume for the charity run, and the photos are still on the school website.",a:["wore"]},
+ {f:"pp",t:"I've ___ these shoes almost every day for two years, and there's finally a hole in the left one.",a:["worn"]}]},
+
+/* ---------- SET 5 ---------- */
+{s:5,b:"begin",p:"began",pp:"begun",ipa:"begin /bɪˈɡɪn/ · began /bɪˈɡæn/ · begun /bɪˈɡʌn/",ex:[
+ {f:"b",t:"The film doesn't ___ until half past eight, so we've got plenty of time for something to eat first.",a:["begin"]},
+ {f:"p",t:"It ___ to rain the moment we sat down on the grass, and we hadn't brought a single umbrella between us.",a:["began"]},
+ {f:"pp",t:"The rainy season has ___ early this year, and the road behind our house is already completely flooded.",a:["begun"]}]},
+{s:5,b:"catch",p:"caught",pp:"caught",ipa:"catch /kætʃ/ · caught /kɔːt/ · caught /kɔːt/",ex:[
+ {f:"b",t:"If we leave now we can still ___ the six o'clock bus, but we'll have to run to the corner.",a:["catch"]},
+ {f:"p",t:"He ___ a fish almost as long as his arm, and nobody in the family believed him until he showed the photo.",a:["caught"]},
+ {f:"pp",t:"Half the class has ___ a cold this week, so the teacher has opened all the windows in the room.",a:["caught"]}]},
+{s:5,b:"choose",p:"chose",pp:"chosen",ipa:"choose /tʃuːz/ · chose /tʃəʊz/ · chosen /ˈtʃəʊzn/",ex:[
+ {f:"b",t:"You have to ___ one topic from the list on the board, and you can't change it after Friday.",a:["choose"]},
+ {f:"p",t:"She ___ the most difficult question on the paper, and somehow she still finished before everybody else.",a:["chose"]},
+ {f:"pp",t:"The judges have ___ the three finalists, and the results will be announced in the hall after lunch.",a:["chosen"]}]},
+{s:5,b:"hear",p:"heard",pp:"heard",ipa:"hear /hɪə/ · heard /hɜːd/ · heard /hɜːd/",ex:[
+ {f:"b",t:"Could you turn the fan down a little? I can't ___ what the woman on the recording is saying.",a:["hear"]},
+ {f:"p",t:"We ___ a strange noise in the kitchen at about two in the morning, and it turned out to be the cat.",a:["heard"]},
+ {f:"pp",t:"I've never ___ that song before, but my mother says it was everywhere on the radio in the nineties.",a:["heard"]}]},
+{s:5,b:"leave",p:"left",pp:"left",ipa:"leave /liːv/ · left /left/ · left /left/",ex:[
+ {f:"b",t:"Please don't ___ your rubbish under the desk, because the cleaners have asked us about it three times now.",a:["leave"]},
+ {f:"p",t:"They ___ the house at four in the morning to avoid the traffic, and they still arrived two hours late.",a:["left"]},
+ {f:"pp",t:"I've ___ my wallet at home again, so could you possibly pay for my ticket and I'll give it back tomorrow?",a:["left"]}]},
+{s:5,b:"meet",p:"met",pp:"met",ipa:"meet /miːt/ · met /met/ · met /met/",ex:[
+ {f:"b",t:"Let's ___ outside the library at nine, because the café gets much too crowded on Saturday mornings.",a:["meet"]},
+ {f:"p",t:"My parents ___ at a wedding in Cần Thơ, and my father says he knew immediately that he'd marry her.",a:["met"]},
+ {f:"pp",t:"Have you ___ the new student from Korea yet? He sits at the back and his Vietnamese is already excellent.",a:["met"]}]},
+{s:5,b:"sing",p:"sang",pp:"sung",ipa:"sing /sɪŋ/ · sang /sæŋ/ · sung /sʌŋ/",ex:[
+ {f:"b",t:"Nobody wanted to ___ in front of the whole school, so in the end our teacher went first.",a:["sing"]},
+ {f:"p",t:"She ___ two songs at the end of the show, and the audience refused to let her leave the stage.",a:["sang"]},
+ {f:"pp",t:"We've ___ that song in class about fifteen times, and I can still only remember the first two lines.",a:["sung"]}]},
+{s:5,b:"think",p:"thought",pp:"thought",ipa:"think /θɪŋk/ · thought /θɔːt/ · thought /θɔːt/",ex:[
+ {f:"b",t:"Take a minute to ___ about your answer before you write anything, because you can't cross it out afterwards.",a:["think"]},
+ {f:"p",t:"I ___ the exam was on Thursday, so you can imagine my face when everyone sat down on Wednesday morning.",a:["thought"]},
+ {f:"pp",t:"I've ___ about your question all week, and I'm afraid I still don't have a sensible answer for you.",a:["thought"]}]},
+
+/* ---------- SET 6 ---------- */
+{s:6,b:"become",p:"became",pp:"become",ipa:"become /bɪˈkʌm/ · became /bɪˈkeɪm/ · become /bɪˈkʌm/",ex:[
+ {f:"b",t:"She wants to ___ a doctor like her mother, so she studies biology for two hours every evening.",a:["become"]},
+ {f:"p",t:"The weather ___ much colder after sunset, and none of us had packed anything warmer than a T-shirt.",a:["became"]},
+ {f:"pp",t:"That little café near the station has ___ so popular that you now have to queue outside for a table.",a:["become"]}]},
+{s:6,b:"build",p:"built",pp:"built",ipa:"build /bɪld/ · built /bɪlt/ · built /bɪlt/",ex:[
+ {f:"b",t:"They're going to ___ a new sports hall behind the school, and the work should start in September.",a:["build"]},
+ {f:"p",t:"My grandfather ___ this house himself in 1974, and every door in it still closes perfectly.",a:["built"]},
+ {f:"pp",t:"They've ___ four new apartment blocks along the river, and now you can't see the water from our balcony.",a:["built"]}]},
+{s:6,b:"fall",p:"fell",pp:"fallen",ipa:"fall /fɔːl/ · fell /fel/ · fallen /ˈfɔːlən/",ex:[
+ {f:"b",t:"Hold the handrail on the way down, because those steps are wet and it's very easy to ___.",a:["fall"]},
+ {f:"p",t:"He ___ asleep during the film, and he woke up just in time to see the final scene.",a:["fell"]},
+ {f:"pp",t:"A huge branch has ___ across the road after last night's storm, so the bus is going the long way round.",a:["fallen"]}]},
+{s:6,b:"fly",p:"flew",pp:"flown",ipa:"fly /flaɪ/ · flew /fluː/ · flown /fləʊn/",ex:[
+ {f:"b",t:"It's cheaper to ___ to Hà Nội than to take the train, which honestly still surprises my grandmother.",a:["fly"]},
+ {f:"p",t:"The birds ___ south in October, and the sky above the field was completely full of them for an hour.",a:["flew"]},
+ {f:"pp",t:"I've never ___ before, so I'm quite nervous about the trip in July, especially the landing.",a:["flown"]}]},
+{s:6,b:"lose",p:"lost",pp:"lost",ipa:"lose /luːz/ · lost /lɒst/ · lost /lɒst/",ex:[
+ {f:"b",t:"Write your name inside your book, because students in this class ___ things almost every single week.",a:["lose"]},
+ {f:"p",t:"We ___ the match three-nil, and our goalkeeper still says two of those goals weren't his fault.",a:["lost"]},
+ {f:"pp",t:"She has ___ her house keys again, and this is the third set her father has had to replace this year.",a:["lost"]}]},
+{s:6,b:"ride",p:"rode",pp:"ridden",ipa:"ride /raɪd/ · rode /rəʊd/ · ridden /ˈrɪdn/",ex:[
+ {f:"b",t:"You can't ___ a motorbike in Vietnam until you're eighteen, and even then you need a proper licence.",a:["ride"]},
+ {f:"p",t:"We ___ our bicycles along the river all afternoon, and we didn't get home until it was almost dark.",a:["rode"]},
+ {f:"pp",t:"Have you ever ___ a horse? My cousin tried it in Đà Lạt and fell off within about thirty seconds.",a:["ridden"]}]},
+{s:6,b:"sit",p:"sat",pp:"sat",ipa:"sit /sɪt/ · sat /sæt/ · sat /sæt/",ex:[
+ {f:"b",t:"Please ___ near the front today, because the projector is broken and the writing is quite small.",a:["sit"]},
+ {f:"p",t:"I ___ next to a very talkative old man on the coach, and he told me his whole life story.",a:["sat"]},
+ {f:"pp",t:"He has ___ in that same seat by the window since the first day of the course.",a:["sat"]}]},
+{s:6,b:"throw",p:"threw",pp:"thrown",ipa:"throw /θrəʊ/ · threw /θruː/ · thrown /θrəʊn/",ex:[
+ {f:"b",t:"Don't ___ the ball near the windows, because that's exactly how we broke one last term.",a:["throw"]},
+ {f:"p",t:"She ___ the ball so hard that it went straight over the fence and into the neighbour's garden.",a:["threw"]},
+ {f:"pp",t:"Somebody has ___ my notes in the bin, and I spent the whole of Sunday evening writing them.",a:["thrown"]}]},
+
+/* ---------- SET 7 ---------- */
+{s:7,b:"draw",p:"drew",pp:"drawn",ipa:"draw /drɔː/ · drew /druː/ · drawn /drɔːn/",ex:[
+ {f:"b",t:"You don't have to ___ the whole map, just the main road and the three buildings we talked about.",a:["draw"]},
+ {f:"p",t:"He ___ a picture of our teacher on the back page of his notebook, and unfortunately she found it.",a:["drew"]},
+ {f:"pp",t:"She has ___ every single character from that cartoon, and her sketchbook is now completely full.",a:["drawn"]}]},
+{s:7,b:"forget",p:"forgot",pp:"forgotten",ipa:"forget /fəˈɡet/ · forgot /fəˈɡɒt/ · forgotten /fəˈɡɒtn/",ex:[
+ {f:"b",t:"Write it in your diary now, because you'll definitely ___ about it by the time you get home.",a:["forget"]},
+ {f:"p",t:"I ___ my swimming things on Tuesday, so I had to sit at the side of the pool for the whole lesson.",a:["forgot"]},
+ {f:"pp",t:"I've completely ___ his name, which is embarrassing because we sat together for two whole years.",a:["forgotten"]}]},
+{s:7,b:"grow",p:"grew",pp:"grown",ipa:"grow /ɡrəʊ/ · grew /ɡruː/ · grown /ɡrəʊn/",ex:[
+ {f:"b",t:"My mother wants to ___ tomatoes on the balcony, but she says there isn't quite enough sun in the afternoon.",a:["grow"]},
+ {f:"p",t:"He ___ about ten centimetres over the summer, and none of his school trousers fit him in September.",a:["grew"]},
+ {f:"pp",t:"The town has ___ so quickly in ten years that I hardly recognise the street where I was born.",a:["grown"]}]},
+{s:7,b:"hold",p:"held",pp:"held",ipa:"hold /həʊld/ · held /held/ · held /held/",ex:[
+ {f:"b",t:"Could you ___ this box for a second while I find my keys somewhere at the bottom of my bag?",a:["hold"]},
+ {f:"p",t:"She ___ her little brother's hand the whole way across the market, because it was so crowded that morning.",a:["held"]},
+ {f:"pp",t:"The centre has ___ this competition every December since 2015, and the prizes get better each year.",a:["held"]}]},
+{s:7,b:"pay",p:"paid",pp:"paid",ipa:"pay /peɪ/ · paid /peɪd/ · paid /peɪd/",ex:[
+ {f:"b",t:"You don't have to ___ for the tickets today; the office accepts the money at the door on the night.",a:["pay"]},
+ {f:"p",t:"My uncle ___ for the whole meal, and he wouldn't even let my parents leave a tip.",a:["paid"]},
+ {f:"pp",t:"I've already ___ for the books, so please don't send me another message about the invoice.",a:["paid"]}]},
+{s:7,b:"send",p:"sent",pp:"sent",ipa:"send /send/ · sent /sent/ · sent /sent/",ex:[
+ {f:"b",t:"Please ___ me the photos before Friday, because I have to finish the class newsletter over the weekend.",a:["send"]},
+ {f:"p",t:"She ___ me a postcard from Japan, and it arrived about three weeks after she got home.",a:["sent"]},
+ {f:"pp",t:"They've ___ the wrong size again, so I'll have to go back to the shop for the third time.",a:["sent"]}]},
+{s:7,b:"spend",p:"spent",pp:"spent",ipa:"spend /spend/ · spent /spent/ · spent /spent/",ex:[
+ {f:"b",t:"Try not to ___ all your money in the first week, because the trip lasts another eleven days.",a:["spend"]},
+ {f:"p",t:"We ___ the whole afternoon looking for his phone, and it was in his jacket pocket the entire time.",a:["spent"]},
+ {f:"pp",t:"He has ___ three months preparing for this exam, so nobody in the family will let him miss it.",a:["spent"]}]},
+{s:7,b:"wake",p:"woke",pp:"woken",ipa:"wake /weɪk/ · woke /wəʊk/ · woken /ˈwəʊkən/",ex:[
+ {f:"b",t:"Try not to ___ your sister when you come in, because she has an exam first thing tomorrow.",a:["wake"]},
+ {f:"p",t:"I ___ up at four in the morning and then lay there listening to the rain until it got light.",a:["woke"]},
+ {f:"pp",t:"The thunder has ___ the baby twice tonight, and my mother has now given up on sleeping at all.",a:["woken"]}]},
+
+/* ---------- SET 8 ---------- */
+{s:8,b:"beat",p:"beat",pp:"beaten",ipa:"beat /biːt/ · beat /biːt/ · beaten /ˈbiːtn/",ex:[
+ {f:"b",t:"Nobody expected our class to ___ the team from 9A, especially not by four goals to one.",a:["beat"]},
+ {f:"p",t:"They ___ us in the final last year, so everyone is taking Saturday's match very seriously indeed.",a:["beat"]},
+ {f:"pp",t:"Our school has never ___ that team, and honestly, I don't think this year will be any different.",a:["beaten"]}]},
+{s:8,b:"fight",p:"fought",pp:"fought",ipa:"fight /faɪt/ · fought /fɔːt/ · fought /fɔːt/",ex:[
+ {f:"b",t:"The teacher told the boys not to ___ over the football, and then took it away for a week.",a:["fight"]},
+ {f:"p",t:"My brother and I ___ about the remote control constantly when we were children, and my mother hated it.",a:["fought"]},
+ {f:"pp",t:"They've ___ about that same piece of land for years, and the case is still in court.",a:["fought"]}]},
+{s:8,b:"hit",p:"hit",pp:"hit",ipa:"hit /hɪt/ · hit /hɪt/ · hit /hɪt/",ex:[
+ {f:"b",t:"Be careful with that racket — you're going to ___ somebody if you keep swinging it like that.",a:["hit"]},
+ {f:"p",t:"The ball ___ the window but luckily it didn't break, and we all ran away anyway.",a:["hit"]},
+ {f:"pp",t:"The storm has ___ the northern provinces hard, and several schools there are closed until Thursday.",a:["hit"]}]},
+{s:8,b:"hurt",p:"hurt",pp:"hurt",ipa:"hurt /hɜːt/ · hurt /hɜːt/ · hurt /hɜːt/",ex:[
+ {f:"b",t:"Stretch properly before the race, or you'll ___ your legs and spend a fortnight sitting on the sofa.",a:["hurt"]},
+ {f:"p",t:"She ___ her ankle during the volleyball match, and her father had to carry her out to the car.",a:["hurt"]},
+ {f:"pp",t:"My back has ___ since Monday, and I'm fairly sure it's because of that enormous suitcase.",a:["hurt"]}]},
+{s:8,b:"keep",p:"kept",pp:"kept",ipa:"keep /kiːp/ · kept /kept/ · kept /kept/",ex:[
+ {f:"b",t:"Please ___ your voices down during the test, because the room next door is doing a listening exam.",a:["keep"]},
+ {f:"p",t:"He ___ every letter his grandmother sent him, and there are now more than sixty of them in a box.",a:["kept"]},
+ {f:"pp",t:"She has ___ a diary since she was nine, and she says she's never missed a single day.",a:["kept"]}]},
+{s:8,b:"let",p:"let",pp:"let",ipa:"let /let/ · let /let/ · let /let/",ex:[
+ {f:"b",t:"My parents won't ___ me go to the concert on a school night, no matter how much I beg.",a:["let"]},
+ {f:"p",t:"The teacher ___ us finish ten minutes early because we'd worked so hard on the writing task.",a:["let"]},
+ {f:"pp",t:"They've never ___ anyone borrow that camera before, so please be extremely careful with it and bring it back on Monday.",a:["let"]}]},
+{s:8,b:"sell",p:"sold",pp:"sold",ipa:"sell /sel/ · sold /səʊld/ · sold /səʊld/",ex:[
+ {f:"b",t:"They don't ___ tickets at the gate any more, so you have to buy everything online in advance.",a:["sell"]},
+ {f:"p",t:"My neighbour ___ his old motorbike last week, and he already regrets letting it go so cheaply.",a:["sold"]},
+ {f:"pp",t:"The shop has ___ out of those notebooks, so I bought you a different one with a blue cover.",a:["sold"]}]},
+{s:8,b:"stand",p:"stood",pp:"stood",ipa:"stand /stænd/ · stood /stʊd/ · stood /stʊd/",ex:[
+ {f:"b",t:"Please ___ behind the yellow line until the train stops completely, because the platform gets very crowded.",a:["stand"]},
+ {f:"p",t:"We ___ in the queue for nearly an hour, and then they told us the museum was closing.",a:["stood"]},
+ {f:"pp",t:"That old tree has ___ in front of the temple for more than two hundred years.",a:["stood"]}]},
+
+/* ---------- SET 9 ---------- */
+{s:9,b:"cost",p:"cost",pp:"cost",ipa:"cost /kɒst/ · cost /kɒst/ · cost /kɒst/",ex:[
+ {f:"b",t:"A ticket to the island shouldn't ___ more than two hundred thousand đồng, even at the weekend.",a:["cost"]},
+ {f:"p",t:"The whole trip ___ far less than we expected, mainly because we stayed with my aunt in the city.",a:["cost"]},
+ {f:"pp",t:"That mistake has ___ the company a great deal of money, and two people have already lost their jobs.",a:["cost"]}]},
+{s:9,b:"hang",p:"hung",pp:"hung",ipa:"hang /hæŋ/ · hung /hʌŋ/ · hung /hʌŋ/",ex:[
+ {f:"b",t:"Could you ___ your coat on the hook by the door instead of leaving it on the chair?",a:["hang"]},
+ {f:"p",t:"She ___ the washing outside at nine, and by half past ten it was raining heavily again.",a:["hung"]},
+ {f:"pp",t:"They've ___ the students' paintings along the corridor, and the parents are coming to look at them on Friday.",a:["hung"]}]},
+{s:9,b:"lend",p:"lent",pp:"lent",ipa:"lend /lend/ · lent /lent/ · lent /lent/",ex:[
+ {f:"b",t:"Could you ___ me your calculator for ten minutes? I promise I'll give it back before the bell.",a:["lend"]},
+ {f:"p",t:"He ___ me his bicycle for the whole week, and he wouldn't take any money for it.",a:["lent"]},
+ {f:"pp",t:"I've ___ that book to four different people, and somehow it always comes back to my shelf.",a:["lent"]}]},
+{s:9,b:"light",p:"lit",pp:"lit",ipa:"light /laɪt/ · lit /lɪt/ · lit /lɪt/",ex:[
+ {f:"b",t:"My grandmother asked me to ___ the candles on the family altar before the guests arrived.",a:["light"]},
+ {f:"p",t:"He ___ a small fire on the beach, and we sat around it until well after midnight.",a:["lit"]},
+ {f:"pp",t:"They've ___ the whole bridge with red lanterns for the festival, and it looks beautiful from the other bank.",a:["lit"]}]},
+{s:9,b:"mean",p:"meant",pp:"meant",ipa:"mean /miːn/ · meant /ment/ · meant /ment/",ex:[
+ {f:"b",t:"I don't know what this word can ___ here, because the dictionary gives five completely different definitions.",a:["mean"]},
+ {f:"p",t:"I ___ to call you back last night, but I fell asleep on the sofa at about nine.",a:["meant"]},
+ {f:"pp",t:"His message has ___ a lot to my mother, and she has read it at least ten times.",a:["meant"]}]},
+{s:9,b:"ring",p:"rang",pp:"rung",ipa:"ring /rɪŋ/ · rang /ræŋ/ · rung /rʌŋ/",ex:[
+ {f:"b",t:"If the machine breaks down again, ___ the office on the ground floor and ask for Mr Hải.",a:["ring"]},
+ {f:"p",t:"The bell ___ in the middle of my sentence, and half the class had already stood up.",a:["rang"]},
+ {f:"pp",t:"Somebody has ___ the doorbell three times, and nobody in this house seems willing to answer it.",a:["rung"]}]},
+{s:9,b:"shoot",p:"shot",pp:"shot",ipa:"shoot /ʃuːt/ · shot /ʃɒt/ · shot /ʃɒt/",ex:[
+ {f:"b",t:"He was in a good position to ___, but he passed the ball backwards instead and everyone groaned.",a:["shoot"]},
+ {f:"p",t:"She ___ from outside the box in the last minute, and the ball went straight into the top corner.",a:["shot"]},
+ {f:"pp",t:"They've ___ the whole film in Ninh Bình, and you can recognise the mountains in almost every scene.",a:["shot"]}]},
+{s:9,b:"show",p:"showed",pp:"shown",ipa:"show /ʃəʊ/ · showed /ʃəʊd/ · shown /ʃəʊn/",ex:[
+ {f:"b",t:"Could you ___ me how you got that answer? I followed the same steps and got something completely different.",a:["show"]},
+ {f:"p",t:"He ___ us photos of his village for about forty minutes, and honestly, it was more interesting than it sounds.",a:["showed"]},
+ {f:"pp",t:"The results have ___ that our students read faster than last year, but their writing hasn't improved much.",a:["shown"]}]},
+
+/* ---------- SET 10 ---------- */
+{s:10,b:"lead",p:"led",pp:"led",ipa:"lead /liːd/ · led /led/ · led /led/",ex:[
+ {f:"b",t:"Someone needs to ___ the group up the hill, because the path splits in two places near the top.",a:["lead"]},
+ {f:"p",t:"Our teacher ___ us up a small hill before breakfast, and half of us complained the entire way.",a:["led"]},
+ {f:"pp",t:"She has ___ our team since September, and we haven't lost a single match with her as captain.",a:["led"]}]},
+{s:10,b:"lie",p:"lay",pp:"lain",ipa:"lie /laɪ/ · lay /leɪ/ · lain /leɪn/",ex:[
+ {f:"b",t:"If you feel dizzy, go and ___ down in the medical room for twenty minutes before you try again.",a:["lie"]},
+ {f:"p",t:"I ___ on the grass at the top of the hill and looked at the sky until the others caught up.",a:["lay"]},
+ {f:"pp",t:"Those boxes have ___ untouched in the storeroom for years, and nobody remembers what is inside them.",a:["lain"]}]},
+{s:10,b:"rise",p:"rose",pp:"risen",ipa:"rise /raɪz/ · rose /rəʊz/ · risen /ˈrɪzn/",ex:[
+ {f:"b",t:"The sun will ___ at about half past five tomorrow, so we should leave the campsite before that.",a:["rise"]},
+ {f:"p",t:"The water ___ so quickly during the storm that the family had to move everything upstairs.",a:["rose"]},
+ {f:"pp",t:"Prices have ___ a lot this year, and my mother now goes to a different market on the other side of town.",a:["risen"]}]},
+{s:10,b:"set",p:"set",pp:"set",ipa:"set /set/ · set /set/ · set /set/",ex:[
+ {f:"b",t:"Don't forget to ___ an alarm for five o'clock, because the coach leaves the school gate at six.",a:["set"]},
+ {f:"p",t:"We ___ up our tents just before it got dark, and then the rain started almost immediately.",a:["set"]},
+ {f:"pp",t:"She has ___ a new school record for the eight hundred metres, and her time is on the wall outside.",a:["set"]}]},
+{s:10,b:"steal",p:"stole",pp:"stolen",ipa:"steal /stiːl/ · stole /stəʊl/ · stolen /ˈstəʊlən/",ex:[
+ {f:"b",t:"The signs warn tourists that monkeys will ___ food straight out of your hand if you aren't careful.",a:["steal"]},
+ {f:"p",t:"A monkey ___ my sandwich at the campsite, and it sat in the tree eating it in front of me.",a:["stole"]},
+ {f:"pp",t:"Has anyone ever ___ anything from you? My cousin had his phone taken on a bus in the city centre.",a:["stolen"]}]},
+{s:10,b:"strike",p:"struck",pp:"struck",ipa:"strike /straɪk/ · struck /strʌk/ · struck /strʌk/",ex:[
+ {f:"b",t:"If lightning does ___ the building, the metal rod on the roof carries the electricity safely into the ground.",a:["strike"]},
+ {f:"p",t:"A terrible storm ___ the campsite at about nine in the evening, but luckily all the tents stayed up.",a:["struck"]},
+ {f:"pp",t:"The clock has ___ twelve, and there is still nobody waiting for us outside the station.",a:["struck"]}]},
+{s:10,b:"understand",p:"understood",pp:"understood",ipa:"understand /ˌʌndəˈstænd/ · understood /ˌʌndəˈstʊd/",ex:[
+ {f:"b",t:"At first I didn't ___ what was happening, because everybody suddenly started running towards the gate.",a:["understand"]},
+ {f:"p",t:"She ___ the question immediately, while the rest of us were still reading it for the second time.",a:["understood"]},
+ {f:"pp",t:"I haven't ___ this exercise at all, so could you possibly explain the first two items again?",a:["understood"]}]}
+];
+
+/* ============================================================
+   ADVANCED BANK — 64 verbs, 8 sets, deliberately interleaved
+   (not alphabetical: patterns and starting letters are mixed
+   so each set looks and sounds different)
+   ============================================================ */
+const ADVANCED = [
+/* ---------- SET A1 ---------- */
+{s:1,lvl:"a",b:"hide",p:"hid",pp:"hidden",ipa:"hide /haɪd/ · hid /hɪd/ · hidden /ˈhɪdn/",ex:[
+ {f:"b",t:"There is nowhere to ___ in an open-plan office, which is exactly why some people find the whole design so exhausting.",a:["hide"]},
+ {f:"p",t:"The children ___ behind the curtains for almost ten minutes before anybody in the family noticed they had gone.",a:["hid"]},
+ {f:"pp",t:"The letters had been ___ at the back of a drawer for forty years, and nobody in the house knew they existed.",a:["hidden"]}]},
+{s:1,lvl:"a",b:"blow",p:"blew",pp:"blown",ipa:"blow /bləʊ/ · blew /bluː/ · blown /bləʊn/",ex:[
+ {f:"b",t:"If the wind starts to ___ that hard again, take the plants inside before they end up on the neighbour's balcony.",a:["blow"]},
+ {f:"p",t:"A gust of wind ___ my hat straight off my head and into the river, and I simply stood there watching it float away.",a:["blew"]},
+ {f:"pp",t:"Half the roof tiles have been ___ off during the typhoon, and the repair company cannot come until Thursday afternoon.",a:["blown"]}]},
+{s:1,lvl:"a",b:"freeze",p:"froze",pp:"frozen",ipa:"freeze /friːz/ · froze /frəʊz/ · frozen /ˈfrəʊzn/",ex:[
+ {f:"b",t:"Water does not ___ at the same temperature once you add salt to it, which is why they grit the roads in winter.",a:["freeze"]},
+ {f:"p",t:"The lake ___ solid that winter, and people were skating on it for the first time in nearly thirty years.",a:["froze"]},
+ {f:"pp",t:"My account has been ___ by the bank until I go into the branch in person with my identity card and a utility bill.",a:["frozen"]}]},
+{s:1,lvl:"a",b:"deal",p:"dealt",pp:"dealt",ipa:"deal /diːl/ · dealt /delt/ · dealt /delt/",ex:[
+ {f:"b",t:"The department simply cannot ___ with that number of complaints in a single week without hiring more staff.",a:["deal"]},
+ {f:"p",t:"We ___ with that problem months ago, and I would rather not open the whole argument up again this afternoon.",a:["dealt"]},
+ {f:"pp",t:"The cards have been ___, so put your phone away and pay attention for the next twenty minutes at least.",a:["dealt"]}]},
+{s:1,lvl:"a",b:"bite",p:"bit",pp:"bitten",ipa:"bite /baɪt/ · bit /bɪt/ · bitten /ˈbɪtn/",ex:[
+ {f:"b",t:"The dog will not ___ you, but she does bark at absolutely everybody who walks past the front gate.",a:["bite"]},
+ {f:"p",t:"A mosquito ___ me three times on the same ankle, and I could not get back to sleep for the rest of the night.",a:["bit"]},
+ {f:"pp",t:"He has been ___ by a snake once before, so he refuses to walk through long grass without proper boots.",a:["bitten"]}]},
+{s:1,lvl:"a",b:"spread",p:"spread",pp:"spread",ipa:"spread /spred/ · spread /spred/ · spread /spred/",ex:[
+ {f:"b",t:"Rumours ___ through a small school far faster than any teacher can correct them, and that is the real danger.",a:["spread"]},
+ {f:"p",t:"The fire ___ through the upper floors within minutes, and the whole building was evacuated before midnight.",a:["spread"]},
+ {f:"pp",t:"The virus had ___ to four provinces before anybody realised what they were actually dealing with.",a:["spread"]}]},
+{s:1,lvl:"a",b:"swear",p:"swore",pp:"sworn",ipa:"swear /sweə/ · swore /swɔː/ · sworn /swɔːn/",ex:[
+ {f:"b",t:"I would ___ that I left my keys on the kitchen table, and yet they are quite clearly not there now.",a:["swear"]},
+ {f:"p",t:"She ___ she would never go back to that company, and eighteen months later she was sitting at the same desk.",a:["swore"]},
+ {f:"pp",t:"Every member of the jury has been ___ in, so the trial will finally begin on Monday morning.",a:["sworn"]}]},
+{s:1,lvl:"a",b:"lean",p:"leant / leaned",pp:"leant / leaned",ipa:"lean /liːn/ · leant /lent/, leaned /liːnd/",altP:["leant","leaned"],altPP:["leant","leaned"],ex:[
+ {f:"b",t:"Try not to ___ against the railing up there, because the metal is a good deal older than it looks.",a:["lean"]},
+ {f:"p",t:"He ___ against the wall outside the exam room and said nothing to anybody for a full ten minutes.",a:["leant","leaned"]},
+ {f:"pp",t:"That old tower has ___ noticeably to one side for centuries, and engineers still argue about why it has not fallen.",a:["leant","leaned"]}]},
+
+/* ---------- SET A2 ---------- */
+{s:2,lvl:"a",b:"tear",p:"tore",pp:"torn",ipa:"tear /teə/ · tore /tɔː/ · torn /tɔːn/",ex:[
+ {f:"b",t:"Be careful with that map, because the paper is so old that it will ___ if you unfold it too quickly.",a:["tear"]},
+ {f:"p",t:"He ___ the letter into small pieces and dropped them in the bin without even reading the second page.",a:["tore"]},
+ {f:"pp",t:"My jacket was ___ on a nail at the building site, and my mother has already offered to repair it for me.",a:["torn"]}]},
+{s:2,lvl:"a",b:"shake",p:"shook",pp:"shaken",ipa:"shake /ʃeɪk/ · shook /ʃʊk/ · shaken /ˈʃeɪkən/",ex:[
+ {f:"b",t:"You have to ___ the bottle properly before you pour it, otherwise all the flavour stays at the bottom.",a:["shake"]},
+ {f:"p",t:"The whole building ___ for about twenty seconds, and everybody in the office ran towards the stairwell.",a:["shook"]},
+ {f:"pp",t:"The village was badly ___ by the news, and people stood outside the school talking until it got dark.",a:["shaken"]}]},
+{s:2,lvl:"a",b:"dig",p:"dug",pp:"dug",ipa:"dig /dɪɡ/ · dug /dʌɡ/ · dug /dʌɡ/",ex:[
+ {f:"b",t:"They are going to ___ up the whole street again, which means another six weeks of noise, dust and detours.",a:["dig"]},
+ {f:"p",t:"The dog ___ an enormous hole under the fence and disappeared into the neighbour's garden before breakfast.",a:["dug"]},
+ {f:"pp",t:"Archaeologists have ___ up several coins near the temple, and the oldest of them dates from the eleventh century.",a:["dug"]}]},
+{s:2,lvl:"a",b:"quit",p:"quit",pp:"quit",ipa:"quit /kwɪt/ · quit /kwɪt/ · quit /kwɪt/",altP:["quitted"],altPP:["quitted"],ex:[
+ {f:"b",t:"My uncle has been trying to ___ smoking since January, and this is easily his most serious attempt so far.",a:["quit"]},
+ {f:"p",t:"She ___ her job in June and spent the rest of the year travelling through South America on her own.",a:["quit","quitted"]},
+ {f:"pp",t:"Two of the engineers have ___ this month, and management still refuses to admit that there is a problem.",a:["quit","quitted"]}]},
+{s:2,lvl:"a",b:"sink",p:"sank",pp:"sunk",ipa:"sink /sɪŋk/ · sank /sæŋk/ · sunk /sʌŋk/",ex:[
+ {f:"b",t:"A boat that size will ___ within minutes if the water ever reaches the engine compartment.",a:["sink"]},
+ {f:"p",t:"The ferry ___ in less than an hour, although everybody on board was rescued by the fishing boats nearby.",a:["sank"]},
+ {f:"pp",t:"Property values have ___ so far in that district that people are now simply refusing to sell at all.",a:["sunk"]}]},
+{s:2,lvl:"a",b:"forgive",p:"forgave",pp:"forgiven",ipa:"forgive /fəˈɡɪv/ · forgave /fəˈɡeɪv/ · forgiven /fəˈɡɪvn/",ex:[
+ {f:"b",t:"It is easy to say that you should ___ people, and considerably harder to do it after twenty years of silence.",a:["forgive"]},
+ {f:"p",t:"She ___ him almost immediately, which surprised everybody who had actually heard what he said that evening.",a:["forgave"]},
+ {f:"pp",t:"He has never really been ___ for what happened at the wedding, and the family still avoids the subject.",a:["forgiven"]}]},
+{s:2,lvl:"a",b:"spill",p:"spilt / spilled",pp:"spilt / spilled",ipa:"spill /spɪl/ · spilt /spɪlt/, spilled /spɪld/",altP:["spilt","spilled"],altPP:["spilt","spilled"],ex:[
+ {f:"b",t:"Carry the tray with both hands, or you will ___ the soup all over the tablecloth again.",a:["spill"]},
+ {f:"p",t:"I ___ coffee across my laptop about ten minutes before the interview, which was not an ideal start to the day.",a:["spilt","spilled"]},
+ {f:"pp",t:"Thousands of litres of oil have been ___ into the bay, and the clean-up operation will take several years.",a:["spilt","spilled"]}]},
+{s:2,lvl:"a",b:"cast",p:"cast",pp:"cast",ipa:"cast /kɑːst/ · cast /kɑːst/ · cast /kɑːst/",ex:[
+ {f:"b",t:"The director wanted to ___ an unknown actor in the lead role, and the studio disagreed extremely strongly.",a:["cast"]},
+ {f:"p",t:"They ___ her as the grandmother even though she was only thirty-four years old at the time.",a:["cast"]},
+ {f:"pp",t:"He has been ___ as the villain in three separate films this year, and he says he is thoroughly tired of it.",a:["cast"]}]},
+
+/* ---------- SET A3 ---------- */
+{s:3,lvl:"a",b:"burn",p:"burnt / burned",pp:"burnt / burned",ipa:"burn /bɜːn/ · burnt /bɜːnt/, burned /bɜːnd/",altP:["burnt","burned"],altPP:["burnt","burned"],ex:[
+ {f:"b",t:"Please do not ___ the rubbish behind the house, because the smoke goes straight into the neighbours' windows.",a:["burn"]},
+ {f:"p",t:"I ___ the toast twice this morning, and the smoke alarm woke up everybody else in the flat.",a:["burnt","burned"]},
+ {f:"pp",t:"All the old records were ___ in the fire, so there is now no way of checking the original figures.",a:["burnt","burned"]}]},
+{s:3,lvl:"a",b:"stick",p:"stuck",pp:"stuck",ipa:"stick /stɪk/ · stuck /stʌk/ · stuck /stʌk/",ex:[
+ {f:"b",t:"Use proper glue, because those cheap ones will not ___ to anything once the weather turns humid.",a:["stick"]},
+ {f:"p",t:"The lid ___ so badly that my father had to run the jar under hot water for a full minute.",a:["stuck"]},
+ {f:"pp",t:"We have been ___ in traffic for an hour and a half, and we have moved perhaps two kilometres.",a:["stuck"]}]},
+{s:3,lvl:"a",b:"lay",p:"laid",pp:"laid",ipa:"lay /leɪ/ · laid /leɪd/ · laid /leɪd/",ex:[
+ {f:"b",t:"Could you ___ the table before your grandparents arrive, and please use the good plates from the top cupboard.",a:["lay"]},
+ {f:"p",t:"She ___ the baby carefully in the cot and then stood there watching him for another ten minutes.",a:["laid"]},
+ {f:"pp",t:"The foundations were ___ in March, and the building should be finished before the rainy season begins.",a:["laid"]}]},
+{s:3,lvl:"a",b:"swing",p:"swung",pp:"swung",ipa:"swing /swɪŋ/ · swung /swʌŋ/ · swung /swʌŋ/",ex:[
+ {f:"b",t:"Do not ___ that racket around indoors, because you are going to hit somebody or something expensive.",a:["swing"]},
+ {f:"p",t:"The gate ___ open in the wind, and the dog was out on the road before anybody could stop him.",a:["swung"]},
+ {f:"pp",t:"Public opinion has ___ dramatically since the interview, and the party is now ten points behind.",a:["swung"]}]},
+{s:3,lvl:"a",b:"seek",p:"sought",pp:"sought",ipa:"seek /siːk/ · sought /sɔːt/ · sought /sɔːt/",ex:[
+ {f:"b",t:"Anyone with those symptoms should ___ medical advice immediately rather than waiting until Monday morning.",a:["seek"]},
+ {f:"p",t:"The families ___ shelter in the school hall, and volunteers brought food across from the market all evening.",a:["sought"]},
+ {f:"pp",t:"Her opinion has been ___ by three different newspapers this week, which tells you how the debate is going.",a:["sought"]}]},
+{s:3,lvl:"a",b:"shut",p:"shut",pp:"shut",ipa:"shut /ʃʌt/ · shut /ʃʌt/ · shut /ʃʌt/",ex:[
+ {f:"b",t:"Please ___ the windows before you leave, because the forecast says the storm arrives at about four.",a:["shut"]},
+ {f:"p",t:"He ___ the door behind him so quietly that nobody in the room even looked up from their work.",a:["shut"]},
+ {f:"pp",t:"The factory has been ___ since March, and nearly two hundred people are still waiting for a proper answer.",a:["shut"]}]},
+{s:3,lvl:"a",b:"arise",p:"arose",pp:"arisen",ipa:"arise /əˈraɪz/ · arose /əˈrəʊz/ · arisen /əˈrɪzn/",ex:[
+ {f:"b",t:"Problems always ___ when two departments are given exactly the same responsibility and no clear budget.",a:["arise"]},
+ {f:"p",t:"A difficulty ___ during the meeting that none of us had anticipated, and we finished nearly two hours late.",a:["arose"]},
+ {f:"pp",t:"Several questions have ___ since the report was published, and the committee will meet again in October.",a:["arisen"]}]},
+{s:3,lvl:"a",b:"bet",p:"bet",pp:"bet",ipa:"bet /bet/ · bet /bet/ · bet /bet/",altP:["betted"],altPP:["betted"],ex:[
+ {f:"b",t:"I would not ___ on that team, whatever the newspapers are currently saying about their form.",a:["bet"]},
+ {f:"p",t:"He ___ half his wages on a horse called Morning Light, and it finished last by some considerable distance.",a:["bet","betted"]},
+ {f:"pp",t:"She has ___ on every match this season, and she claims to be roughly even, which nobody in the office believes.",a:["bet","betted"]}]},
+
+/* ---------- SET A4 ---------- */
+{s:4,lvl:"a",b:"bend",p:"bent",pp:"bent",ipa:"bend /bend/ · bent /bent/ · bent /bent/",ex:[
+ {f:"b",t:"Try not to ___ the card when you put it in your wallet, because the machine will simply reject it.",a:["bend"]},
+ {f:"p",t:"He ___ down to tie his shoelace and somebody walked straight into the back of him.",a:["bent"]},
+ {f:"pp",t:"The metal bar had been ___ completely out of shape, so the whole gate had to be replaced.",a:["bent"]}]},
+{s:4,lvl:"a",b:"sweep",p:"swept",pp:"swept",ipa:"sweep /swiːp/ · swept /swept/ · swept /swept/",ex:[
+ {f:"b",t:"Could you ___ the floor before the guests arrive, because there is sand absolutely everywhere this evening.",a:["sweep"]},
+ {f:"p",t:"She ___ the yard every morning at six, and the sound of the brush woke me up all summer.",a:["swept"]},
+ {f:"pp",t:"The leaves have been ___ into piles along the path, and somebody will come to collect them tomorrow.",a:["swept"]}]},
+{s:4,lvl:"a",b:"learn",p:"learnt / learned",pp:"learnt / learned",ipa:"learn /lɜːn/ · learnt /lɜːnt/, learned /lɜːnd/",altP:["learnt","learned"],altPP:["learnt","learned"],ex:[
+ {f:"b",t:"Nobody can ___ a language properly in six weeks, whatever the advertisements on the internet promise.",a:["learn"]},
+ {f:"p",t:"I ___ to swim rather late, and I still feel slightly nervous in water I cannot stand up in.",a:["learnt","learned"]},
+ {f:"pp",t:"He has ___ his lesson the hard way, and he now checks every contract with a lawyer first.",a:["learnt","learned"]}]},
+{s:4,lvl:"a",b:"shine",p:"shone",pp:"shone",ipa:"shine /ʃaɪn/ · shone /ʃɒn/ · shone /ʃɒn/",altP:["shined"],altPP:["shined"],ex:[
+ {f:"b",t:"The sun does not ___ into that room until the middle of the afternoon, which is why it always feels cold.",a:["shine"]},
+ {f:"p",t:"The sun ___ for the entire week we were there, which almost never happens in November.",a:["shone"]},
+ {f:"pp",t:"That lighthouse has ___ every night since 1878, apart from a short period during the war.",a:["shone"]}]},
+{s:4,lvl:"a",b:"split",p:"split",pp:"split",ipa:"split /splɪt/ · split /splɪt/ · split /splɪt/",ex:[
+ {f:"b",t:"We could ___ the bill three ways, although two of us barely ate anything at all.",a:["split"]},
+ {f:"p",t:"The party ___ into two groups over the issue, and neither side has spoken to the other since.",a:["split"]},
+ {f:"pp",t:"The wood has ___ along the grain, so that shelf is not going to hold anything heavy.",a:["split"]}]},
+{s:4,lvl:"a",b:"flee",p:"fled",pp:"fled",ipa:"flee /fliː/ · fled /fled/ · fled /fled/",ex:[
+ {f:"b",t:"Families begin to ___ the coast as soon as the warning is broadcast, and the roads become impossible.",a:["flee"]},
+ {f:"p",t:"Thousands ___ the city during the first week of the conflict, mostly on foot and with almost nothing.",a:["fled"]},
+ {f:"pp",t:"The driver had ___ the scene before the police arrived, leaving the car in the middle of the road.",a:["fled"]}]},
+{s:4,lvl:"a",b:"upset",p:"upset",pp:"upset",ipa:"upset /ʌpˈset/ · upset /ʌpˈset/ · upset /ʌpˈset/",ex:[
+ {f:"b",t:"I did not mean to ___ anybody, and I would have phrased it very differently if I had known.",a:["upset"]},
+ {f:"p",t:"The news ___ my grandmother far more than any of us had expected, and she barely spoke at dinner.",a:["upset"]},
+ {f:"pp",t:"She has been ___ about it all week, so perhaps do not mention the exam results this evening.",a:["upset"]}]},
+{s:4,lvl:"a",b:"feed",p:"fed",pp:"fed",ipa:"feed /fiːd/ · fed /fed/ · fed /fed/",ex:[
+ {f:"b",t:"Please do not ___ the monkeys, because they quickly learn to take food straight out of people's hands.",a:["feed"]},
+ {f:"p",t:"I ___ the cat at seven, and by half past eight she was sitting next to her bowl again.",a:["fed"]},
+ {f:"pp",t:"The baby has been ___ twice already this morning, and she is still perfectly happy to eat again.",a:["fed"]}]},
+
+/* ---------- SET A5 ---------- */
+{s:5,lvl:"a",b:"spin",p:"spun",pp:"spun",ipa:"spin /spɪn/ · spun /spʌn/ · spun /spʌn/",ex:[
+ {f:"b",t:"The washing machine will ___ for another twelve minutes, so there is really no point standing there waiting.",a:["spin"]},
+ {f:"p",t:"The room ___ around me when I stood up too quickly, and I had to sit straight back down again.",a:["spun"]},
+ {f:"pp",t:"That story has been ___ so many times by different newspapers that nobody now knows the original facts.",a:["spun"]}]},
+{s:5,lvl:"a",b:"prove",p:"proved",pp:"proved / proven",ipa:"prove /pruːv/ · proved /pruːvd/ · proven /ˈpruːvn/",altPP:["proved","proven"],ex:[
+ {f:"b",t:"You cannot ___ a negative, which is precisely why that argument keeps going round in circles.",a:["prove"]},
+ {f:"p",t:"He ___ his innocence with a receipt and a photograph, and the case was dropped that same afternoon.",a:["proved"]},
+ {f:"pp",t:"The theory has been ___ correct in four separate experiments, so the textbooks will have to be rewritten.",a:["proved","proven"]}]},
+{s:5,lvl:"a",b:"bear",p:"bore",pp:"borne",ipa:"bear /beə/ · bore /bɔː/ · borne /bɔːn/",altPP:["borne","born"],ex:[
+ {f:"b",t:"I cannot ___ the thought of another three-hour meeting about a document that nobody is going to read.",a:["bear"]},
+ {f:"p",t:"She ___ the criticism far better than I would have done, and she never mentioned it again afterwards.",a:["bore"]},
+ {f:"pp",t:"The costs have been ___ entirely by the families, which is the part of the story nobody is reporting.",a:["borne"]}]},
+{s:5,lvl:"a",b:"sting",p:"stung",pp:"stung",ipa:"sting /stɪŋ/ · stung /stʌŋ/ · stung /stʌŋ/",ex:[
+ {f:"b",t:"Jellyfish can ___ you even after they are dead, so do not touch anything you find lying on the beach.",a:["sting"]},
+ {f:"p",t:"A bee ___ him on the neck, and his whole face swelled up within about twenty minutes.",a:["stung"]},
+ {f:"pp",t:"My eyes have been ___ by the smoke all afternoon, and the fire is still two kilometres away.",a:["stung"]}]},
+{s:5,lvl:"a",b:"dream",p:"dreamt / dreamed",pp:"dreamt / dreamed",ipa:"dream /driːm/ · dreamt /dremt/, dreamed /driːmd/",altP:["dreamt","dreamed"],altPP:["dreamt","dreamed"],ex:[
+ {f:"b",t:"I would not ___ of telling her what actually happened, and I rather hope you have the same instinct.",a:["dream"]},
+ {f:"p",t:"I ___ about that house again last night, which is strange, because we moved out of it in 2011.",a:["dreamt","dreamed"]},
+ {f:"pp",t:"She has ___ of studying in Australia since she was about eleven, and next September she finally goes.",a:["dreamt","dreamed"]}]},
+{s:5,lvl:"a",b:"undergo",p:"underwent",pp:"undergone",ipa:"undergo /ˌʌndəˈɡəʊ/ · underwent /ˌʌndəˈwent/ · undergone /ˌʌndəˈɡɒn/",ex:[
+ {f:"b",t:"Every candidate has to ___ a medical examination before the airline will offer them a contract.",a:["undergo"]},
+ {f:"p",t:"The building ___ major renovations in the nineties, and almost nothing of the original interior survives.",a:["underwent"]},
+ {f:"pp",t:"The city has ___ an extraordinary transformation in twenty years, and the old photographs look like another country.",a:["undergone"]}]},
+{s:5,lvl:"a",b:"slide",p:"slid",pp:"slid",ipa:"slide /slaɪd/ · slid /slɪd/ · slid /slɪd/",ex:[
+ {f:"b",t:"These doors ___ open automatically, so please do not push them, however slow they may seem.",a:["slide"]},
+ {f:"p",t:"The car ___ across the wet road and stopped about a metre away from the wall.",a:["slid"]},
+ {f:"pp",t:"His marks have ___ steadily since October, and his form teacher now wants to meet both parents.",a:["slid"]}]},
+{s:5,lvl:"a",b:"burst",p:"burst",pp:"burst",ipa:"burst /bɜːst/ · burst /bɜːst/ · burst /bɜːst/",ex:[
+ {f:"b",t:"Do not fill it any further, because the bag will ___ before you get to the bottom of the stairs.",a:["burst"]},
+ {f:"p",t:"A pipe ___ in the ceiling above the library, and half the books on the lower shelves were ruined.",a:["burst"]},
+ {f:"pp",t:"The main water pipe has ___ again, so the whole street is without water until at least this evening.",a:["burst"]}]},
+
+/* ---------- SET A6 ---------- */
+{s:6,lvl:"a",b:"creep",p:"crept",pp:"crept",ipa:"creep /kriːp/ · crept /krept/ · crept /krept/",ex:[
+ {f:"b",t:"Doubts tend to ___ into your mind at about two in the morning, and they always look worse then.",a:["creep"]},
+ {f:"p",t:"The cat ___ across the room so quietly that not one of us noticed until it was on the table.",a:["crept"]},
+ {f:"pp",t:"Several small errors have ___ into the report, and I would rather find them before the director does.",a:["crept"]}]},
+{s:6,lvl:"a",b:"spell",p:"spelt / spelled",pp:"spelt / spelled",ipa:"spell /spel/ · spelt /spelt/, spelled /speld/",altP:["spelt","spelled"],altPP:["spelt","spelled"],ex:[
+ {f:"b",t:"Could you ___ your surname for me, because there seem to be two different versions of it on the system.",a:["spell"]},
+ {f:"p",t:"He ___ the name wrongly on the certificate, and the whole thing had to be printed a second time.",a:["spelt","spelled"]},
+ {f:"pp",t:"That word has been ___ incorrectly on the sign for eleven years, and nobody has ever complained.",a:["spelt","spelled"]}]},
+{s:6,lvl:"a",b:"shrink",p:"shrank",pp:"shrunk",ipa:"shrink /ʃrɪŋk/ · shrank /ʃræŋk/ · shrunk /ʃrʌŋk/",altP:["shrunk"],ex:[
+ {f:"b",t:"Wool will ___ badly if you wash it at sixty degrees, whatever the label on the collar says.",a:["shrink"]},
+ {f:"p",t:"My favourite shirt ___ in the wash, and now it fits my younger brother rather well.",a:["shrank","shrunk"]},
+ {f:"pp",t:"The workforce has ___ by almost a third since the factory moved part of its production abroad.",a:["shrunk"]}]},
+{s:6,lvl:"a",b:"undo",p:"undid",pp:"undone",ipa:"undo /ʌnˈduː/ · undid /ʌnˈdɪd/ · undone /ʌnˈdʌn/",ex:[
+ {f:"b",t:"You cannot ___ what was said at that meeting, but you can apologise properly and then move on.",a:["undo"]},
+ {f:"p",t:"He ___ his tie the moment he left the building, which tells you exactly how the interview had gone.",a:["undid"]},
+ {f:"pp",t:"The damage to the reputation of the company cannot easily be ___, whatever the new campaign claims.",a:["undone"]}]},
+{s:6,lvl:"a",b:"cling",p:"clung",pp:"clung",ipa:"cling /klɪŋ/ · clung /klʌŋ/ · clung /klʌŋ/",ex:[
+ {f:"b",t:"Small children tend to ___ to a parent on the first morning, and it usually passes within a week.",a:["cling"]},
+ {f:"p",t:"She ___ to the handrail all the way down, because the steps were wet and extremely steep.",a:["clung"]},
+ {f:"pp",t:"This wet shirt has ___ to my back since about eleven o'clock, and I am still nowhere near home.",a:["clung"]}]},
+{s:6,lvl:"a",b:"smell",p:"smelt / smelled",pp:"smelt / smelled",ipa:"smell /smel/ · smelt /smelt/, smelled /smeld/",altP:["smelt","smelled"],altPP:["smelt","smelled"],ex:[
+ {f:"b",t:"The kitchen will ___ of fish for two days if you cook it without opening a single window.",a:["smell"]},
+ {f:"p",t:"I ___ something burning at about three in the morning and went downstairs to check the cooker.",a:["smelt","smelled"]},
+ {f:"pp",t:"This room has ___ strange since the rain came in through the roof, and nobody can find the cause.",a:["smelt","smelled"]}]},
+{s:6,lvl:"a",b:"spoil",p:"spoilt / spoiled",pp:"spoilt / spoiled",ipa:"spoil /spɔɪl/ · spoilt /spɔɪlt/, spoiled /spɔɪld/",altP:["spoilt","spoiled"],altPP:["spoilt","spoiled"],ex:[
+ {f:"b",t:"Please do not ___ the ending for the others, because half the class has not finished the book yet.",a:["spoil"]},
+ {f:"p",t:"The heat ___ the food we had left in the car, and we ended up eating at a service station.",a:["spoilt","spoiled"]},
+ {f:"pp",t:"The surprise was completely ___ when she found the tickets in the drawer three days early.",a:["spoilt","spoiled"]}]},
+{s:6,lvl:"a",b:"overcome",p:"overcame",pp:"overcome",ipa:"overcome /ˌəʊvəˈkʌm/ · overcame /ˌəʊvəˈkeɪm/ · overcome /ˌəʊvəˈkʌm/",ex:[
+ {f:"b",t:"It takes most people about two years to ___ that kind of fear, and progress is rarely smooth.",a:["overcome"]},
+ {f:"p",t:"She ___ her fear of speaking in public by teaching a class of nine-year-olds every Saturday morning.",a:["overcame"]},
+ {f:"pp",t:"A great many obstacles have been ___ to get this project to the stage it has now reached.",a:["overcome"]}]},
+
+/* ---------- SET A7 ---------- */
+{s:7,lvl:"a",b:"bind",p:"bound",pp:"bound",ipa:"bind /baɪnd/ · bound /baʊnd/ · bound /baʊnd/",ex:[
+ {f:"b",t:"This clause will ___ both parties for five years, so read it very carefully before you sign anything.",a:["bind"]},
+ {f:"p",t:"They ___ the documents together with string, which is how offices worked before anybody had a computer.",a:["bound"]},
+ {f:"pp",t:"The company is ___ by the original agreement, whatever its new managers would prefer to believe.",a:["bound"]}]},
+{s:7,lvl:"a",b:"kneel",p:"knelt",pp:"knelt",ipa:"kneel /niːl/ · knelt /nelt/ · knelt /nelt/",altP:["kneeled"],altPP:["kneeled"],ex:[
+ {f:"b",t:"You have to ___ to get through that doorway, which says a great deal about how tall people were in 1600.",a:["kneel"]},
+ {f:"p",t:"He ___ down beside the bicycle and had the chain back on in about thirty seconds.",a:["knelt","kneeled"]},
+ {f:"pp",t:"The protesters have ___ outside the town hall since dawn, and the crowd is still growing.",a:["knelt","kneeled"]}]},
+{s:7,lvl:"a",b:"spring",p:"sprang",pp:"sprung",ipa:"spring /sprɪŋ/ · sprang /spræŋ/ · sprung /sprʌŋ/",altP:["sprung"],ex:[
+ {f:"b",t:"New cafés seem to ___ up along that road every few months, and half of them close within a year.",a:["spring"]},
+ {f:"p",t:"The cat ___ onto the windowsill and knocked over the only plant my mother genuinely cared about.",a:["sprang","sprung"]},
+ {f:"pp",t:"Dozens of small businesses have ___ up around the university since the new campus opened.",a:["sprung"]}]},
+{s:7,lvl:"a",b:"mistake",p:"mistook",pp:"mistaken",ipa:"mistake /mɪˈsteɪk/ · mistook /mɪˈstʊk/ · mistaken /mɪˈsteɪkən/",ex:[
+ {f:"b",t:"It is easy to ___ confidence for competence, particularly in an interview that lasts only twenty minutes.",a:["mistake"]},
+ {f:"p",t:"I ___ her for her sister at the wedding, and I did not realise for a full ten minutes.",a:["mistook"]},
+ {f:"pp",t:"His silence has often been ___ for agreement, which is precisely why these meetings keep going wrong.",a:["mistaken"]}]},
+{s:7,lvl:"a",b:"weave",p:"wove",pp:"woven",ipa:"weave /wiːv/ · wove /wəʊv/ · woven /ˈwəʊvn/",altP:["weaved"],altPP:["weaved"],ex:[
+ {f:"b",t:"The women in that village still ___ by hand, and a single blanket can take them several weeks.",a:["weave"]},
+ {f:"p",t:"She ___ the fabric on a loom her grandmother had used, and it now hangs in a museum in Hà Nội.",a:["wove"]},
+ {f:"pp",t:"Three separate storylines have been ___ together so carefully that you barely notice the joins.",a:["woven"]}]},
+{s:7,lvl:"a",b:"speed",p:"sped",pp:"sped",ipa:"speed /spiːd/ · sped /sped/ · sped /sped/",altP:["speeded"],altPP:["speeded"],ex:[
+ {f:"b",t:"Nothing will ___ this process up, because the office simply refuses to look at applications out of order.",a:["speed"]},
+ {f:"p",t:"A motorbike ___ past us on the inside, and the driver was not wearing a helmet.",a:["sped","speeded"]},
+ {f:"pp",t:"The whole procedure has been ___ up considerably since they put the forms online last year.",a:["sped","speeded"]}]},
+{s:7,lvl:"a",b:"breed",p:"bred",pp:"bred",ipa:"breed /briːd/ · bred /bred/ · bred /bred/",ex:[
+ {f:"b",t:"Familiarity does not always ___ contempt, whatever the old proverb happens to say about it.",a:["breed"]},
+ {f:"p",t:"They ___ horses on that farm for four generations before the land was finally sold to a developer.",a:["bred"]},
+ {f:"pp",t:"This dog was ___ for hunting, which explains why he cannot walk past a field without disappearing.",a:["bred"]}]},
+{s:7,lvl:"a",b:"leap",p:"leapt",pp:"leapt",ipa:"leap /liːp/ · leapt /lept/ · leapt /lept/",altP:["leaped"],altPP:["leaped"],ex:[
+ {f:"b",t:"Do not ___ to conclusions before you have read the second page of the report properly.",a:["leap"]},
+ {f:"p",t:"The cat ___ from the wall onto the roof without any apparent effort at all.",a:["leapt","leaped"]},
+ {f:"pp",t:"She has ___ at every opportunity that has come her way, and it has served her extremely well.",a:["leapt","leaped"]}]},
+
+/* ---------- SET A8 ---------- */
+{s:8,lvl:"a",b:"withdraw",p:"withdrew",pp:"withdrawn",ipa:"withdraw /wɪðˈdrɔː/ · withdrew /wɪðˈdruː/ · withdrawn /wɪðˈdrɔːn/",ex:[
+ {f:"b",t:"You can ___ the application at any point before Friday, and there is no penalty at all for doing so.",a:["withdraw"]},
+ {f:"p",t:"He ___ a large sum from the account over eleven months, and nobody in the office noticed.",a:["withdrew"]},
+ {f:"pp",t:"The product has been ___ from sale in three countries while the investigation continues, and no date has been given for its return.",a:["withdrawn"]}]},
+{s:8,lvl:"a",b:"stink",p:"stank",pp:"stunk",ipa:"stink /stɪŋk/ · stank /stæŋk/ · stunk /stʌŋk/",altP:["stunk"],ex:[
+ {f:"b",t:"The bins are going to ___ in this heat if nobody takes them out before the weekend.",a:["stink"]},
+ {f:"p",t:"The whole corridor ___ of paint for a fortnight after they redecorated the ground floor.",a:["stank","stunk"]},
+ {f:"pp",t:"That arrangement has ___ from the very beginning, and now everybody can finally see why.",a:["stunk"]}]},
+{s:8,lvl:"a",b:"thrust",p:"thrust",pp:"thrust",ipa:"thrust /θrʌst/ · thrust /θrʌst/ · thrust /θrʌst/",ex:[
+ {f:"b",t:"Do not ___ your hand into a bag you cannot see into, particularly on a crowded beach.",a:["thrust"]},
+ {f:"p",t:"She ___ the letter into my hand and walked off before I could ask her a single question.",a:["thrust"]},
+ {f:"pp",t:"Responsibility for the whole department was ___ upon him at twenty-six, and he has managed remarkably well.",a:["thrust"]}]},
+{s:8,lvl:"a",b:"undertake",p:"undertook",pp:"undertaken",ipa:"undertake /ˌʌndəˈteɪk/ · undertook /ˌʌndəˈtʊk/ · undertaken /ˌʌndəˈteɪkən/",ex:[
+ {f:"b",t:"No small company would ___ a project on that scale without a guarantee from the government.",a:["undertake"]},
+ {f:"p",t:"She ___ the work despite knowing perfectly well that the deadline was almost certainly impossible.",a:["undertook"]},
+ {f:"pp",t:"The research has been ___ by three universities, and the first results appear next spring.",a:["undertaken"]}]},
+{s:8,lvl:"a",b:"dive",p:"dived",pp:"dived",ipa:"dive /daɪv/ · dived /daɪvd/ · dived /daɪvd/ (US dove /dəʊv/)",altP:["dove"],ex:[
+ {f:"b",t:"You should never ___ into water when you cannot see the bottom, however hot the day happens to be.",a:["dive"]},
+ {f:"p",t:"He ___ off the rocks without hesitating, and the rest of us stood there feeling faintly ridiculous.",a:["dived","dove"]},
+ {f:"pp",t:"The team has ___ at this site every summer since 2009, and they are still finding things.",a:["dived"]}]},
+{s:8,lvl:"a",b:"wind",p:"wound",pp:"wound",ipa:"wind /waɪnd/ · wound /waʊnd/ · wound /waʊnd/",ex:[
+ {f:"b",t:"You have to ___ that clock every single morning, which my grandfather did for fifty-one years.",a:["wind"]},
+ {f:"p",t:"The road ___ up the mountain for another eleven kilometres, and my sister felt sick the entire way.",a:["wound"]},
+ {f:"pp",t:"The bandage had been ___ far too tightly, and the nurse had to take the whole thing off again.",a:["wound"]}]},
+{s:8,lvl:"a",b:"forbid",p:"forbade",pp:"forbidden",ipa:"forbid /fəˈbɪd/ · forbade /fəˈbæd/ · forbidden /fəˈbɪdn/",ex:[
+ {f:"b",t:"Most airlines now ___ passengers from carrying batteries of that kind in checked luggage, and the rule is printed on every boarding pass.",a:["forbid"]},
+ {f:"p",t:"Her parents ___ her to take the job abroad, and she has regretted listening to them ever since.",a:["forbade"]},
+ {f:"pp",t:"Smoking has been ___ in all public buildings here since 2010, and almost nobody objects now.",a:["forbidden"]}]},
+{s:8,lvl:"a",b:"withstand",p:"withstood",pp:"withstood",ipa:"withstand /wɪðˈstænd/ · withstood /wɪðˈstʊd/ · withstood /wɪðˈstʊd/",ex:[
+ {f:"b",t:"These panels are designed to ___ winds of up to two hundred kilometres an hour.",a:["withstand"]},
+ {f:"p",t:"The old temple ___ the earthquake almost untouched, while three much newer buildings beside it collapsed completely within seconds.",a:["withstood"]},
+ {f:"pp",t:"That bridge has ___ sixty years of floods, and the engineers say it will manage sixty more.",a:["withstood"]}]}
+];
+VERBS.push.apply(VERBS, ADVANCED);
+
+/* ============================================================
+   APP
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const norm = s => (s||"").toLowerCase().trim()
+  .replace(/[.,!?;:]/g,"").replace(/\s*\/\s*/g,"/").replace(/\s+/g," ");
+
+const cfg = { mode:"c", sets:new Set([1]), secs:30, count:"8", triple:false };
+let queue=[], idx=0, stage=1, score=0, maxScore=0, streak=0, answered=0, missed=[], stage1Answer="", timer=null, deadline=0;
+
+/* ---------- setup screen ---------- */
+const lvlOf = v => v.lvl || "c";
+const setsFor = m => [...new Set(VERBS.filter(v=>lvlOf(v)===m).map(v=>v.s))].sort((a,b)=>a-b);
+const verbsIn = (m,n) => VERBS.filter(v=>lvlOf(v)===m && v.s===n);
+const setLabel = (m,n) => (m==="a" ? "Set A" : "Set ") + n;
+
+function seg(host, opts, current, onPick){
+  host.innerHTML="";
+  opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.textContent=o.label; b.setAttribute("aria-pressed", o.val===current?"true":"false");
+    b.onclick=()=>{ onPick(o.val); [...host.children].forEach(c=>c.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); };
+    host.appendChild(b);
+  });
+}
+
+function showPeek(n){
+  const list = verbsIn(cfg.mode, n).map(v=>v.b);
+  const box=$("setPreview"); box.innerHTML="";
+  const h=document.createElement("p");
+  h.className="hint"; h.style.margin="0 0 6px";
+  h.textContent = setLabel(cfg.mode,n) + " — " + list.length + " verbs";
+  const p=document.createElement("p");
+  p.className="verblist"; p.textContent=list.join("   ·   ");
+  box.appendChild(h); box.appendChild(p);
+}
+
+function buildChips(){
+  const host=$("setChips"); host.innerHTML=""; cfg.sets.clear();
+  const nums=setsFor(cfg.mode);
+  nums.forEach((n,i)=>{
+    const btn=document.createElement("button");
+    btn.className="chip"; btn.setAttribute("aria-pressed", i===0?"true":"false");
+    btn.innerHTML="<b>"+setLabel(cfg.mode,n)+"</b><small>"+verbsIn(cfg.mode,n).length+" verbs</small>";
+    btn.onclick=()=>{
+      const on = btn.getAttribute("aria-pressed")==="true";
+      btn.setAttribute("aria-pressed", on?"false":"true");
+      on ? cfg.sets.delete(n) : cfg.sets.add(n);
+      showPeek(n); refreshStart();
+    };
+    host.appendChild(btn);
+  });
+  cfg.sets.add(nums[0]);
+  showPeek(nums[0]);
+  refreshStart();
+}
+
+const nCommon = VERBS.filter(v=>lvlOf(v)==="c").length;
+const nAdv = VERBS.filter(v=>lvlOf(v)==="a").length;
+seg($("modeSeg"),
+  [{label:"Common ("+nCommon+")",val:"c"},{label:"Advanced ("+nAdv+")",val:"a"}],
+  "c", m=>{
+    cfg.mode=m;
+    $("modeHint").textContent = m==="c"
+      ? "The coursebook eighty, in the ten sets from your worksheets."
+      : "Sixty-four B2–C1 verbs, shuffled across eight sets so no two sets look alike.";
+    buildChips();
+  });
+
+$("allSets").onclick=()=>{
+  document.querySelectorAll("#setChips .chip").forEach(c=>c.setAttribute("aria-pressed","true"));
+  setsFor(cfg.mode).forEach(n=>cfg.sets.add(n)); refreshStart();
+};
+$("noSets").onclick=()=>{
+  document.querySelectorAll("#setChips .chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+  cfg.sets.clear(); refreshStart();
+};
+
+seg($("timeSeg"),
+  [{label:"No clock",val:0},{label:"60",val:60},{label:"45",val:45},{label:"30",val:30},{label:"20",val:20},{label:"12",val:12}],
+  30, v=>{ cfg.secs=v; $("customTime").value=""; });
+$("customTime").oninput=e=>{
+  const v=parseInt(e.target.value,10);
+  if(v>=3&&v<=300){ cfg.secs=v; [...$("timeSeg").children].forEach(c=>c.setAttribute("aria-pressed","false")); }
+};
+seg($("countSeg"),
+  [{label:"8",val:"8"},{label:"16",val:"16"},{label:"24",val:"24"},{label:"All",val:"all"},{label:"All × 3 sentences",val:"triple"}],
+  "8", v=>{ cfg.count=v; });
+
+function refreshStart(){ $("startBtn").disabled = cfg.sets.size===0; }
+if(window.navigator.standalone===true || window.matchMedia("(display-mode:standalone)").matches){
+  $("installTip").classList.add("hidden");
+}
+buildChips();
+
+/* ---------- building the queue ---------- */
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function buildQueue(){
+  const pool = VERBS.filter(v=>lvlOf(v)===cfg.mode && cfg.sets.has(v.s));
+  let items=[];
+  if(cfg.count==="triple"){
+    pool.forEach(v=>v.ex.forEach(e=>items.push({v,e})));
+  }else{
+    pool.forEach(v=>items.push({v, e:v.ex[Math.floor(Math.random()*v.ex.length)]}));
+  }
+  shuffle(items);
+  const n = cfg.count==="all"||cfg.count==="triple" ? items.length : Math.min(parseInt(cfg.count,10), items.length);
+  return items.slice(0,n);
+}
+
+/* ---------- start / end ---------- */
+$("startBtn").onclick=()=>{ queue=buildQueue(); launch(); };
+$("quitBtn").onclick=()=>{ stopClock(); finish(); };
+$("homeBtn").onclick=()=>{ show("setup"); };
+$("againBtn").onclick=()=>{
+  const again=[];
+  missed.forEach(v=>again.push({v, e:v.ex[Math.floor(Math.random()*v.ex.length)]}));
+  if(!again.length) return;
+  queue=shuffle(again); launch();
+};
+
+function launch(){
+  idx=0; score=0; streak=0; answered=0; missed=[]; maxScore=queue.length*4;
+  $("total").textContent=queue.length; $("scoreMax").textContent=maxScore;
+  show("drill"); renderCard();
+}
+function show(which){
+  ["setup","drill","results"].forEach(s=>$(s).classList.toggle("hidden", s!==which));
+}
+
+/* ---------- clock ---------- */
+function startClock(){
+  stopClock();
+  if(!cfg.secs){ $("clock").classList.add("hidden"); $("card").classList.add("solo"); return; }
+  $("clock").classList.remove("hidden"); $("card").classList.remove("solo");
+  deadline = Date.now() + cfg.secs*1000;
+  paint();
+  timer = setInterval(paint, 100);
+}
+function paint(){
+  const left = Math.max(0, deadline - Date.now());
+  const pct = left/(cfg.secs*1000);
+  $("fill").style.width = (pct*100)+"%";
+  $("fill").className = "fill" + (pct<.25?" hot":pct<.5?" warm":"");
+  $("secs").textContent = Math.ceil(left/1000);
+  if(left<=0){ stopClock(); submit(true); }
+}
+function stopClock(){ if(timer){clearInterval(timer); timer=null;} }
+
+/* ---------- card ---------- */
+function renderCard(){
+  const {v,e}=queue[idx];
+  stage=1;
+  $("pos").textContent=idx+1; $("score").textContent=score; $("streak").textContent=streak;
+  $("stagelab").textContent="Read the whole sentence, then type the missing form of " + v.b + ".";
+  $("slots").classList.add("hidden");
+  $("verdict").classList.add("hidden");
+  ["0","1","2"].forEach(k=>{ const i=$("i"+k); i.value=""; i.className=""; i.disabled=false; $("f"+k).classList.add("hidden"); });
+  $("goBtn").textContent="Check";
+
+  const p=$("sentence"); p.innerHTML="";
+  const parts=e.t.split("___");
+  p.appendChild(document.createTextNode(parts[0]));
+  const inp=document.createElement("input");
+  inp.className="blank"; inp.id="gap"; inp.autocomplete="off"; inp.spellcheck=false;
+  inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocorrect","off");
+  inp.setAttribute("enterkeyhint","go"); inp.setAttribute("aria-label","missing verb form");
+  p.appendChild(inp);
+  p.appendChild(document.createTextNode(parts[1]||""));
+  inp.focus();
+  startClock();
+}
+
+function goStage2(){
+  stage=2;
+  const {v}=queue[idx];
+  stage1Answer = $("gap").value;
+  $("gap").disabled=true;
+  $("stagelab").textContent="Now write all three forms of " + v.b + " from memory.";
+  $("slots").classList.remove("hidden");
+  $("i0").focus();
+  startClock();
+}
+
+function accepted(v){
+  return {
+    base:[v.b],
+    past:[v.p].concat(v.altP||[]),
+    pp:[v.pp].concat(v.altPP||[])
+  };
+}
+const hit = (val, list) => list.some(x=>norm(x)===norm(val));
+
+function submit(auto){
+  stopClock();
+  if(stage===1){ goStage2(); return; }
+  const {v,e}=queue[idx];
+  const acc=accepted(v);
+  const gapOk = hit(stage1Answer, e.a);
+  const vals=[$("i0").value,$("i1").value,$("i2").value];
+  const oks=[hit(vals[0],acc.base), hit(vals[1],acc.past), hit(vals[2],acc.pp)];
+  const right=[v.b, v.p, v.pp];
+
+  oks.forEach((ok,k)=>{
+    const i=$("i"+k); i.disabled=true; i.className = ok?"ok":"no";
+    const f=$("f"+k);
+    if(!ok){ f.textContent="→ "+right[k]; f.classList.remove("hidden"); }
+  });
+
+  const got = (gapOk?1:0) + oks.filter(Boolean).length;
+  score += got; answered++;
+  if(got===4){ streak++; } else { streak=0; if(!missed.includes(v)) missed.push(v); }
+  $("score").textContent=score; $("streak").textContent=streak;
+
+  const vd=$("verdict");
+  vd.className = "verdict " + (got===4?"ok":"no");
+  const gapLine = gapOk
+    ? "Sentence: " + e.a[0] + " — correct."
+    : "Sentence: you wrote " + (stage1Answer.trim()||"nothing") + ". The answer is " + e.a[0] + ".";
+  vd.innerHTML = "";
+  vd.appendChild(document.createTextNode(gapLine + " " + got + " out of 4."));
+  const ipa=document.createElement("span"); ipa.className="ipa"; ipa.textContent=v.ipa;
+  vd.appendChild(ipa);
+  vd.classList.remove("hidden");
+
+  stage=3;
+  $("goBtn").textContent = idx+1<queue.length ? "Next verb" : "See results";
+  $("goBtn").focus();
+  if(cfg.secs){ $("secs").textContent="—"; $("fill").style.width="100%"; $("fill").className="fill"; }
+}
+
+$("goBtn").onclick=()=>{
+  if(stage===3){
+    idx++;
+    if(idx>=queue.length){ finish(); } else { renderCard(); }
+  } else { submit(false); }
+};
+document.addEventListener("keydown", ev=>{
+  if(ev.key!=="Enter") return;
+  if($("drill").classList.contains("hidden")) return;
+  ev.preventDefault();
+  $("goBtn").click();
+});
+
+/* ---------- results ---------- */
+function finish(){
+  stopClock();
+  const done = answered;
+  const possible = Math.max(1, done*4);
+  const pct = Math.round(score/possible*100);
+  $("pct").innerHTML = pct + "%<small> &nbsp;" + score + " of " + possible + " marks · " + done + " verbs</small>";
+  const w=$("reviewWrap"); w.innerHTML="";
+  if(missed.length){
+    const h=document.createElement("p");
+    h.className="hint"; h.style.marginTop="14px";
+    h.textContent = "Learn these " + missed.length + " again:";
+    w.appendChild(h);
+    const t=document.createElement("table"); t.className="review";
+    t.innerHTML="<tr><th>base</th><th>past simple</th><th>past participle</th></tr>";
+    missed.forEach(v=>{
+      const r=document.createElement("tr");
+      r.innerHTML="<td>"+v.b+"</td><td>"+v.p+"</td><td>"+v.pp+"</td>";
+      const r2=document.createElement("tr");
+      r2.innerHTML='<td class="ipa" colspan="3">'+v.ipa+"</td>";
+      t.appendChild(r); t.appendChild(r2);
+    });
+    w.appendChild(t);
+    $("againBtn").classList.remove("hidden");
+  }else{
+    const h=document.createElement("p"); h.className="hint"; h.style.marginTop="14px";
+    h.textContent="Every verb correct. Add another set or cut the clock down.";
+    w.appendChild(h);
+    $("againBtn").classList.add("hidden");
+  }
+  show("results");
+}
+
+/* ---------- offline shell ---------- */
+if ("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "id": "/Irregular-verb-training-1/",
+  "name": "Three Forms — irregular verb drill",
+  "short_name": "Three Forms",
+  "description": "Gap-fill sentences plus all three forms of 143 irregular verbs, against a clock.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF0F5",
+  "theme_color": "#16233A",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
